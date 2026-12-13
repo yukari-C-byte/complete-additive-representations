@@ -1,0 +1,6 @@
+h=2, vertices=5, edges=4, buckets=3, d=15
+  |det W|: 40010 2059744 9220 8040
+  targets=54, exact rows=72, paired targets=18, w=0: 3, w=P-1: 3, carries=[0, 1], slots=[0, 1, 2]
+h=3, vertices=7, edges=4, buckets=3, d=31
+  |det W|: 92639975399363536 5468952706377308 42152324618884391 393676042322268
+  targets=66, exact rows=88, paired targets=22, w=0: 3, w=P-1: 3, carries=[0, 1, 2], slots=[0, 1, 2]

@@ -1,0 +1,180 @@
+\subsection{An induced matching for each short interval of sums}
+
+\begin{lemma}\label{lem:phase}
+For every positive integer \(J\) and every \(\rho>0\), there are a cyclic
+group of order \(M_0>2J\), a probability vector \(w\) on it and a simple
+\(h\)-uniform hypergraph \(\mathcal G\) on its elements with the following
+properties. Put
+\[
+ d_e=h!M_0\prod_{i\in e}w_i,\qquad
+ D_t=\sum_{e\in\mathcal G,\ \sum_{i\in e}i=t}d_e .
+\]
+Then \(d_e<\rho\) for each edge and
+\(M_0^{-1}\sum_t|D_t-1|<\rho\).
+For any \(J\) consecutive residues, the edges with sums in these residues
+are disjoint and their union contains no other edge of \(\mathcal G\).
+\end{lemma}
+
+\begin{proof}
+We construct the colour laws first and then choose a sparse sample
+so that a local prohibition on mixing colours gives inducedness.
+
+\subsubsection*{Random colours for a fixed set of labels}
+Take \(\ell\ge h^2\) labels. Each has its own probability law on a common
+cyclic group, to be constructed. Each draw of a colour is independent.
+Call a set of \(h\) different labels a group. For a prescribed
+\(\gamma>0\), we require the sum of the colours in each group to be
+within \(\gamma\) of uniform in total variation. Also, for each group we
+will forbid a set of colour tuples of probability at most \(\gamma\).
+
+Here is the rule the forbidden sets must enforce. Take \(k\) disjoint
+groups, \(2\le k\le h\), and a realization from their supports such that
+the group sums lie in \(J\) consecutive residues. Select a nonempty proper
+subset from each group, selecting \(h\) labels in all. The resulting
+tuple of \(h\) colours, taken from those very realizations, must be
+forbidden for the group of selected labels.
+
+There are finitely many choices of groups and subsets. For each choice
+use a separate product of cyclic factors. All factors used throughout
+will have pairwise coprime orders, so their product is cyclic by the
+Chinese remainder theorem. The colour laws are independent across
+factors. In the factors for this choice, let \(a_i\) labels be selected
+from group \(i\), leaving \(r_i=h-a_i\). Write \(X_i,Y_i\) for the two
+partial sums, selected and remaining, respectively. Give all labels
+except the remaining ones the uniform law. The vectors
+\((X_i-X_1)_{i=2}^k\) are then uniform on the product of \(k-1\)
+copies of the group of these factors. Nearby group sums force
+\begin{equation}\label{eq:mixingphase}
+ X_i-X_1=Y_1-Y_i+e_i,\qquad e_i\in\mathbb Z,\quad |e_i|<J .
+\end{equation}
+Each \(e_i\) is a single integer reduced in all the factors. Forbid the
+selected tuple whenever its difference vector belongs to the set of
+possible right sides. We make the fraction occupied by this set and
+the error in the uniform sum law of every group arbitrarily small.
+It then suffices to add the errors over choices, by the union bound for
+forbidden sets and the product inequality for total variation.
+
+\subsubsection*{Two groups}
+The remaining labels number \(h\). In one cyclic factor of order
+\(q=d^2+d+1\), choose one remaining label in each group and give them
+uniform laws on \(B,-B\) respectively, setting the other remaining
+colours to zero. Here \(d=3^a\) and \(B\) is a Singer set of size \(d+1\).
+Indeed the cyclic group
+\(\mathbb F_{d^3}^{\times}/\mathbb F_d^{\times}\) acts regularly on the
+one-dimensional subspaces over \(\mathbb F_d\). Identify them with its
+elements and take those in a fixed two-dimensional subspace. A nonscalar
+multiplier generates the cubic field extension, so it cannot preserve
+that plane. Two distinct planes meet in a line. Thus every nonzero
+difference occurs once. We can choose \(d\) arbitrarily large avoiding
+all previously used prime factors in \(q\), by requiring \(3^a\equiv1\)
+modulo each such prime other than \(3\). The order \(q\) is itself \(1\)
+modulo \(3\).
+
+The only group without a uniform label consists of all remaining labels.
+Its sum has mass \(1/(d+1)^2\) at each nonzero residue and \(1/(d+1)\)
+at zero, giving error \(O(1/d)\). Yet \(Y_1-Y_2\) lies in \(B+B\),
+of size at most \((d+1)(d+2)/2\le 3q/5\) for large \(d\).
+Using \(b\) independent factors, the fraction for
+\eqref{eq:mixingphase} is at most \((2J-1)(3/5)^b\). Choose \(b\)
+first and then all the field sizes.
+
+\subsubsection*{Three or more groups}
+Now \(\sum_i r_i=h(k-1)\) and
+\(r_i+r_j\ge h+k-2>h\) for \(i\ne j\).
+Give the remaining labels integer columns \(v_{ij}\) of height \(h\),
+\(1\le j\le r_i\), with each group sum of columns equal to the same
+first basis vector and every \(h\) columns independent. To see existence,
+choose all but one column per group freely and solve for the last.
+Any specified \(h\) columns include at most one whole group. Such a group
+can be assigned independent columns summing to the first basis vector
+by taking other basis vectors and their complement to that sum.
+In each incomplete group the specified columns are entirely free,
+so one can complete a basis. Thus each determinant is a nonzero
+polynomial in the free variables. Their product is nonzero somewhere
+on the integer lattice, by successive univariate interpolation.
+A sufficiently large new prime \(p\) preserves all the determinants.
+
+Use the cyclic group of order \(p^h\). For
+\(v\in\mathbb F_p^h\) let \(\iota(v)=\sum_{t=0}^{h-1}p^t[v_t]_p\)
+using least nonnegative residues. Give remaining label \(ij\) the colour
+\[
+ \iota(U_{ij}v_{ij})+\sum_{t=0}^{h-1}p^t Z_{ijt}\pmod {p^h},
+\]
+with independent uniform \(U_{ij}\in\mathbb F_p\) and independent
+uniform \(Z_{ijt}\in\{0,\ldots,L-1\}\), independent also of the \(U\)'s.
+For any \(h\) remaining labels the vector sum before applying \(\iota\)
+is uniform. The sum of the integer images differs from the image of
+this vector sum by \(\sum_{t=0}^{h-2}c_t p^{t+1}\) modulo \(p^h\),
+with \(0\le c_t\le h-1\), by reducing each digit sum separately.
+Conditional on the multipliers, this shift can be absorbed by translating
+one label's noise vector at cost at most \(h^2/L\) in total variation.
+Without the shift we have a uniform integer plus independent noise.
+All groups containing a uniform label already have uniform sum.
+
+On the other hand, the linear map
+\[
+ (U_{ij})_{ij}\longmapsto
+ \left(\sum_j U_{1j}v_{1j}-\sum_j U_{ij}v_{ij}\right)_{i=2}^k
+\]
+kills the all-ones vector. Its image has size at most
+\(p^{h(k-1)-1}\). For each image vector the actual right sides in
+\eqref{eq:mixingphase} have only \(O_{h,J,L}(1)\) possibilities.
+Indeed each signed sum of noiseless digits differs from the canonical
+digit by a bounded multiple of \(p\), and the noise sums and the
+\(e_i\)'s each have bounded ranges. The required fraction is
+\(O_{h,J,L}(1/p)\). Take \(L\) large, then \(p\) large. This completes
+the construction on a cyclic group of some order \(m\).
+
+\subsubsection*{Sampling and removing conflicts}
+Append an independent uniform factor of arbitrarily large order \(P\)
+coprime to \(m\), giving \(M_0=mP\). The forbidden sets ignore this
+factor. For a large constant \(A\), sample
+\(b=\lfloor(Ah!M_0)^{1/h}\rfloor\) independent vertices, each with a
+uniform label and a colour drawn according to that label. Of the
+\(T=\binom bh\) index sets keep only those with distinct labels and
+permitted colour tuples. Also discard any set whose sum \(t\) had
+probability greater than \(2/M_0\) given its labels before any deletions.
+For distinct labels the total probability of such sums is at most
+\(2\gamma\), since each such mass is at most twice its excess over
+\(1/M_0\). With \(N_t\) counting the remaining candidates,
+\[
+ \sum_t|\mathbb E N_t/T-1/M_0|=O_h(\gamma+1/\ell),\qquad
+ \sum_t\operatorname{Var}N_t\le T+O_h(b^{2h-1}/P).
+\]
+Indeed the first estimate adds the deletion probabilities to the
+initial discrepancy for distinct labels. For the second, disjoint
+index sets are independent. For distinct intersecting sets the sum
+over \(t\) of joint probabilities is bounded by the probability of
+equal sums in the extra factor, \(1/P\), using a private index.
+Cauchy--Schwarz now gives
+\[
+ \mathbb E\sum_t|N_t-\mathbb E N_t|/T
+ \le \sqrt{M_0/T+O_h(M_0/(bP))}.
+\]
+
+Delete every candidate touching a vertex whose colour occurs more
+than once among the \(b\) vertices. The expected loss divided by \(T\)
+is \(O_h(b/P)\). Delete both members of every distinct candidate pair
+with sums at cyclic distance less than \(J\) sharing any label.
+For intersecting index sets the expected relative loss is
+\(O_{h,J}(b^{h-1}/P)\) by the extra factor. For disjoint sets it is
+\(O_{h,J}(T/(M_0\ell))\), since sharing a label has probability
+\(O_h(1/\ell)\) and, given the labels, the two candidates are independent
+with point probabilities at most \(2/M_0\) including the candidate
+condition. All these estimates use the original sample.
+
+Choose \(A\) large, then \(\ell\) large compared with \(A\), then
+\(\gamma\) small and finally \(P\) large. Since \(T/M_0\to A\),
+we may fix a sample with the sum of the normalized discrepancy and
+relative losses arbitrarily small. Give each colour its multiplicity
+divided by \(b\) as weight, retaining even the mass of repeated colours.
+Use the surviving sets of colours as edges. Each has distinct, uniquely
+occurring colours, hence weight \(d_e=h!M_0/b^h\to 1/A\). As
+\(h!T/b^h\to1\), the normalized discrepancy gives the asserted bound
+on the \(D_t\)'s. Within a window the surviving groups have disjoint
+labels and therefore disjoint vertices. Any other edge in their union
+would be a mixture of proper parts of at least two such groups, with
+the very colours used there. Its tuple was forbidden by
+\eqref{eq:mixingphase}. This proves the lemma.
+\end{proof}
+

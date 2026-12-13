@@ -1,0 +1,159 @@
+\section{Two consequences of knowing the whole table}\label{sec:extremes}
+
+Throughout this section $h=2$. We use no extra labels or ordering.
+
+\subsection{Identical multiplicities with different energy costs}
+
+For a feasible pair $\mu,P$ define its cost as the infimum, over
+full-sequence realizations, of $\liminf n^{-1}\sum_s r_s^2$, allowing
+$+\infty$. The visible part $\int |L|^2\,dP$ is always a lower bound
+by truncation.
+
+\begin{proposition}\label{prop:clusters}
+There are an atomless source and two table laws with the same conditional
+length law, the same row intensity on every length layer, and zero
+missing measure. In every realization of either law the positions of
+any fixed number of uniformly sampled distinct points and the
+multiplicities at the sums of every two distinct sampled points have the same joint limit.
+Both visible costs are $9/22$. The first cost is $9/22$, attained with
+$r_s\le4$ everywhere. The second is at least $10/22$.
+\end{proposition}
+
+\begin{proof}
+Put $\beta=1/44$, $q=\lfloor\sqrt{\beta n}\rfloor$,
+$I=\{0,1,3,4\}$ and take a prime $q<p\le2q$ by Bertrand's postulate.
+Use least nonnegative residues and put
+\[
+ B_q=\{4qu+[u^2]_p:0\le u<q\},\qquad
+ A=\bigcup_{i\in I}(10iq^2+B_q)\subset I_n.
+\]
+The residues add without carrying. The index sum and sum of squares
+determine the unordered indices modulo the odd prime $p$ and hence
+as integers. Thus $B_q$ is Sidon. The bands indexed by $l=i+j$ are
+disjoint since $B_q\subset[0,4q^2)$. Write $ij$ for a pair of clusters.
+For each $u<v$ the nine tables have the following form.
+\[
+\begin{array}{c|c|c}
+ l&\text{cluster pairs, in order of the bands}&
+       \text{length per table}\\ \hline
+ 0,2,6,8&00,\ 11,\ 33,\ 44&1\\
+ 1,3,5,7&01,\ 03,\ 14,\ 34&2\\
+ 4&04\ \text{and}\ 13&4
+\end{array}
+\]
+A cross pair contributes both assignments of the indices. The $u=v$
+terms affect only $O(q)$ tables and respect the same upper bound.
+
+For independent uniform $U,V$ on $[0,1]$ write $X_i(u)=\beta(10i+4u)$.
+The source is $\sqrt\beta\sum_i\operatorname{Law}(X_i(U))$.
+Each band contributes nonempty tables of mass $\beta/2$ with address
+$t=\beta(10l+4U+4V)$. Use $\{X_i(U),X_j(V)\}$ and, for $i<j$,
+also $\{X_i(V),X_j(U)\}$, using the same $U,V$ throughout the table.
+These are symmetric Riemann sum limits. Fill the remaining addresses
+with empty tables. The first and second moments are
+$(4+8+4)\beta/2=8\beta=K$ and $(4+16+16)\beta/2=18\beta$.
+
+Change only the nonempty tables in band 4. Given the sum, choose $04$ or $13$ with equal
+probabilities and take four independent rows of that type conditional
+on this sum. For $z=U+V$, this uses independent uniforms on
+$[\max(0,z-1),\min(1,z)]$ for the first argument, with the other
+argument given by subtraction. Almost surely the four rows are
+different. Their expected counting measure given the sum is unchanged.
+By Theorem~\ref{thm:table} this second law has integer realizations,
+even with $4q$ points.
+
+Cut the line in the gaps between the four supports to obtain classes
+$A_i$. Boundaries are null for the limiting endpoint measures.
+The layers $1,2,4$ use all row mass, so all but $o(n)$ pairs have
+the length specified by their two classes. The sampled positions
+converge to independent draws from the normalized source. A union
+bound proves the joint assertion.
+
+Let $r_{ij}$ count rows of class $ij$, and set
+$e_i=n^{-1}\sum_s r_{ii}(s)^2$ and $b_{ij}=n^{-1}\sum_s r_{ij}(s)^2$
+for $i<j$. If $D_i$ counts ordered differences within $A_i$, then
+\[
+ b_{ij}=n^{-1}\sum_d D_i(d)D_j(d)
+ \le 4\sqrt{e_i e_j}\le 2(e_i+e_j).
+\]
+Indeed $\sum D_i^2$ is also the sum of squared ordered sum counts,
+at most $4ne_i$. In the second law the length-four layer forces
+$\liminf b_{04},\liminf b_{13}\ge 4\beta$ each. Thus
+$\liminf\sum_i e_i\ge4\beta$. Each of the other four cross pairs
+contributes at least $2\beta$ in the limit inferior. All omitted
+cross terms are nonnegative, so the total is at least
+$4\beta+8\beta+8\beta=20\beta$.
+\end{proof}
+
+The lower bound applies even along subsequences. For every fixed $D\ge4$
+at least $2\beta$ of the second moment is forced beyond $D$ in the
+limit inferior. Even finiteness of the second cost remains open here. The energy inequality
+is elementary. The inverse theorem ensures that the class subject to it
+is nonempty.
+
+\subsection{Sharp bounds for all interval restrictions}
+
+Fix an atomless source $\mu$ and any kernel satisfying \eqref{eq:mult}.
+Put $q=1-p_0$, $H_k=\sum_r(r-k)_+p_r$. For a closed interval
+$J\subset[0,1]$ let $g_J$ be $g$ computed with $\mu|_J$, and define
+\[
+ l_J=(m-g+g_J)_+,\quad U_J=\min(q,g_J),\qquad
+ L_J=\max\left(0,\sup_{k\ge1}\frac{l_J-H_k}{k}\right),
+\]
+where $k$ runs over integers.
+
+\begin{theorem}\label{thm:interval}
+Let $B_n=A_n\cap nJ$. Given the source and the limiting multiplicity
+kernel, every weak limit point of
+$n^{-1}\sum_{s\in B_n+B_n}\delta_{s/n}$ lies between $L_J\,dt$ and
+$U_J\,dt$. One sequence realizes the upper bounds for all $J$,
+and another realizes all the lower bounds. Both allow prescribed sizes.
+\end{theorem}
+\begin{proof}
+Pass to a complete table limit. The event that some row has both entries
+in $J$ is a continuity set by domination and atomlessness. Conditional
+on $t$ let $C$ count such rows and $u=\Pr(C>0\mid t)$. The available
+intensity outside the restriction has density $g-g_J$ on the absolutely
+continuous part, so
+\[
+ l_J\le\mathbb E(C\mid t)\le g_J,\qquad
+ \ind_{C>0}\le C\le k\ind_{C>0}+(r-k)_+ .
+\]
+This proves the bounds.
+
+Disintegrate the part of $K_\mu$ over the absolutely continuous sum
+marginal in the coordinates $t=x+y,d=|x-y|$ as $dt\,\kappa_t(dd)$.
+Use increasing quantiles of $\kappa_t$ on the mass axis $[0,g(t))$,
+chosen measurably by rational thresholds. The width and sum determine
+the row. For $J=[a,b]$ the condition $d\le\min(t-2a,2b-t)$ takes
+the initial mass $g_J(t)$, up to null endpoints. Use these thresholds to choose versions of $g_J$ for all $J$.
+
+At a fixed $t$ parametrize length-$r$ tables by $0\le v<p_r$ with
+measure $dv$. For the upper bound allocate row positions in $[0,m)$,
+first all first rows, then all second rows, and so on. Within each
+position use increasing $r$ and then increasing $v$, at unit speed.
+The union of all first rows uses $[0,q)$ and they are the narrowest
+in their tables. This gives $U_J$.
+
+For the lower bound put all $r$ rows of a nonempty table at the
+same quantile argument
+\[
+ g-m+\sum_{s>r}s p_s+rv .
+\]
+The $r$ copies turn $dv$ into unit mass density on the corresponding
+interval. These intervals fill $[g-m,g)$ even for unbounded lengths.
+The first $l_J$ units of used mass go to the longest tables.
+If $l_J>0$, choose $k$ with
+$\sum_{s>k}s p_s\le l_J\le\sum_{s\ge k}s p_s$.
+Then $u=\sum_{s>k}p_s+(l_J-\sum_{s>k}s p_s)/k=(l_J-H_k)/k$,
+attaining the bound. If $l_J=0$, take $u=0$.
+Both constructions use submeasures of the budget. Apply
+Theorem~\ref{thm:table} once to each. Every fixed $J$ gives a continuity
+set for the same limit, so no change of sequence is needed.
+\end{proof}
+
+For $\mu=dx$ let $T(t)=\min(t,2-t)$, $p_2=T/4$, $p_0=1-p_2$.
+With $J=[0,1/2]$, the fraction of eligible rows at $0<t<1$ is
+$z=\min(1,(1-t)/t)$, and is zero elsewhere. Integrating $p_2 z$ and
+$p_2\min(1,2z)$ gives $1/16$ and $1/12$ respectively. Mixing the two
+table laws realizes every intermediate limit.

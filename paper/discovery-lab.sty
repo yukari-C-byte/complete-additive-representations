@@ -1,0 +1,25 @@
+% Shared presentation defaults for an amsart manuscript.  No research claims.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{discovery-lab}[2026/12/13 Discovery Lab manuscript style]
+\@ifclassloaded{amsart}{}{\PackageError{discovery-lab}{Use the amsart document class}{}}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern,amssymb}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\RequirePackage[unicode,hidelinks,pdfstartview={},pdfstartpage={}]{hyperref}
+\newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{DOI {\urlstyle{rm}\nolinkurl{#1}}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\MRhref}[2]{\href{https://mathscinet.ams.org/mathscinet-getitem?mr=#1}{#2}}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\endinput

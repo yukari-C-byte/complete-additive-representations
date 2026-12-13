@@ -1,0 +1,8 @@
+h=2 nonempty subsets of I_8=511, nonempty tables checked= 5123
+Q=5, total addresses with rows=140, distinct-base triples=10, overlapping tables=20
+Q=7, total addresses with rows=336, distinct-base triples=35, overlapping tables=70
+Q=11, total addresses with rows=1144, distinct-base triples=165, overlapping tables=330
+Q=17, total addresses with rows=3876, distinct-base triples=680, overlapping tables=1360
+Q=23, total addresses with rows=9200, distinct-base triples=1771, overlapping tables=3542
+Three disjoint rows hit polynomial, exponent:coefficient {3: 3, 6: -3, 9: 1}
+PASS finite incidence and hit identities only.

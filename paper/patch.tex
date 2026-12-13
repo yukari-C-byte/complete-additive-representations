@@ -1,0 +1,36 @@
+\begin{lemma}\label{lem:patch}
+Suppose $G\ge1$ integer intervals of length at most $B$ in $I_{hn}$
+satisfy $GB=O(n)$, counting length in integer points. For a fixed demand
+$d$ one can meet the capped lower bounds on their union by using
+\[
+ O_{h,d}\big((GB)^{1/h}+G+1\big)
+\]
+points of $I_n$, for all sufficiently large $n$. Away from a fixed
+number of addresses at the two ends, one gets $d$ distinct-vertex rows.
+\end{lemma}
+
+\begin{proof}
+Split at $hn/2$ and reflect the right half by $s\mapsto hn-s$, $a\mapsto n-a$.
+Choose integers $R>hd+\binom h2$ and $C>R\binom h2$. Include $I_C$
+on the left, thereby reaching full capacity at all $s\le C$.
+Let $L=\lceil(GB)^{1/h}\rceil$. Cut the remaining intervals into pieces
+of at most $L^{h-1}$ points. There are $O(G+GB/L^{h-1})$ starts $v$.
+Use $a=0$ if $v\le n$. Otherwise $h\ge3$ and one can choose $a$ from a
+bounded list with $0\le a\le3n/4$ and $C\le v-(h-1)a\le n$.
+Indeed the interval from $(v-n)/(h-1)$ to $(v-C)/(h-1)$ has length
+$(n-C)/(h-1)$ and upper endpoint at most $3n/4$, so it contains a
+multiple of $\lfloor n/(4h)\rfloor$.
+
+Write a displacement $j<L^{h-1}$ as $\sum_{i=1}^{h-1}u_iL^{i-1}$
+with $0\le u_i<L$. For $0\le r<R$ represent $v+j$ by
+\[
+ v-(h-1)a-\tbinom h2 r,\qquad
+ a+u_i L^{i-1}+ir\quad(1\le i<h).
+\]
+The points lie in $I_n$ since $L^{h-1}=o(n)$. The slopes in $r$
+are distinct, excluding at most $\binom h2$ values by collisions.
+The first entry is injective in $r$, so each unordered row occurs at most
+$h$ times. The first entries cost $O_{h,d}(1)$ points per start and the
+remaining digit sets together cost $O_{h,d}(L)$, shared over all starts.
+Reflecting back proves the claim.
+\end{proof}

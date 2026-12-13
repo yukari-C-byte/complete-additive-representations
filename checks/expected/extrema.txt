@@ -1,0 +1,6 @@
+E: 3360 disjoint class assignments, 20160 localized difference checks
+E: 9 exact coarse-preserving marginal checks, 41317 transitions
+I: 729 pairs of allocations, 31833 half-unit thresholds
+M: 864 sign-kernel hit probabilities, orders 2 through 7
+M: 17772 one-step rational rounding checks, both complements
+Finite checks only. No proof of integer recovery or of a limit.

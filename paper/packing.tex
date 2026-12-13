@@ -1,0 +1,141 @@
+\section{Packing the patterns on a grid}\label{sec:packing}
+
+We now prove Proposition~\ref{prop:quota}. We use actual sums throughout.
+A position $x$ on a grid of size $H$ will later contribute a set of
+integers close to $nx/H$. Several edges may be assigned to the same
+slot at a sum. Each slot gives rise to many integer sums at which
+\emph{all} its edges supply a row. For the lifting step, the edges
+in each block of nearby sums must be a matching whose vertex union
+contains no other used edge. A cyclic auxiliary colouring gives this
+stronger condition. The two-group argument uses Singer's difference
+set \cite{Singer,LabOne}. For several groups compare the construction
+of simultaneous differences in \cite{DavisH}.
+
+\input{phase}
+\subsection{Placing rows on the real sum axis}
+
+If $M=0$, only singleton intervals can have positive demands.
+Lemma~\ref{lem:patch} handles them. Assume $M>0$. Let $J>h$ divide $H$.
+Partition $0,\ldots,hH-1$ into consecutive blocks of length $J$.
+At each $s$ provide $g$ slots. A plan specifies some vertices in
+$\{0,\ldots,H-1\}$, coloured also by their cells $x/H\in B_i$.
+A slot contains a pattern (possibly zero) with a different $h$-set
+of vertices per row. Its vertices must have the requested cells and
+sum to $s$. Each $h$-set is used at most once in the plan.
+
+\begin{lemma}\label{lem:plan}
+Plans exist with $J,g,H$ arbitrarily large, with the following errors
+arbitrarily small. The vertex count is at most $(M+o(1))(gH)^{1/h}$.
+Vertices are nonadjacent integers, with $x/H$ at distance greater
+than $2/H$ from every cell endpoint including $0,1$. In a block
+the used edges form an induced matching as above. The last $h-1$
+sums of each block carry only empty patterns. If $t_\omega(s)$ counts
+the slots of pattern $\omega$ at $s$, then
+\begin{equation}\label{eq:plan}
+ \frac1H\sum_{s,\omega}
+ \left|\frac{t_\omega(s)}g-\bar p_\omega(s)\right|=o(1),\qquad
+ \bar p_\omega(s)=H\int_{s/H}^{(s+1)/H}p_\omega(t)\,dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $J,g$ large and the colouring of Lemma~\ref{lem:phase} with
+small $\rho$. Let $H$ increase through multiples of $JM_0$.
+Write $R=(gH)^{1/h}$. Independently occupy each position $x$
+with probability
+\[
+ (R/H)\,M_0 w_{[x]_{M_0}}f(x/H),
+\]
+where $[x]_m$ denotes the least residue. This is $O(R/H)=o(1)$.
+Riemann sums on each residue class and the variance bound by the
+mean show that the vertex count divided by $R$ tends to $M$ in
+probability. For now allow adjacent positions and boundary points.
+
+A candidate is an occupied $h$-set whose residues form a colour edge.
+Write $N_\alpha(s)$ for the candidate count of type $\alpha$ with
+actual sum $s$. For each colour edge $e$ of sum $[s]_{M_0}$ order
+the positions by colour. Summing over the first $h-1$ positions in
+their residue classes forces the last one, with the correct residue.
+Extend $f$ by zero beyond $[0,1)$. The mesh $M_0/H$ Riemann sum
+approximates the integral over the first $h-1$ coordinates with last
+coordinate $s/H$ minus their sum. The error is uniformly $o_H(1)$
+even in $s$, since the finitely many step boundaries and translated
+hyperplanes meet cubes of total volume $O(M_0/H)$. The integral with
+the type restriction is $h! Q_\alpha(s/H)$, by summing over cell
+orders. The prefactor is
+\[
+ (RM_0/H)^h(H/M_0)^{h-1}\prod_{i\in e}w_i=g\,d_e/h!.
+\]
+Consequently
+\[
+ \mathbb E N_\alpha(s)=gD_{[s]_{M_0}}\big(Q_\alpha(s/H)+o_H(1)\big).
+\]
+The mean from any one colour edge over all types is at most $C g d_e$,
+where $C$ depends only on $f,h$ for sufficiently large $H$.
+
+Two distinct $h$-sets intersecting in $u$ positions, $1\le u<h$,
+with two fixed sums have $O_h(H^{2h-u-2})$ possible placements by
+solving for one private vertex on either side. Their joint occupancy
+probabilities sum to $O(H^{-u/h})$, since each is
+$O((R/H)^{2h-u})$. Constants here may depend on the fixed colouring
+and $g$. Disjoint sets are independent. Hence
+$\operatorname{Var}N_\alpha(s)\le\mathbb E N_\alpha(s)+o_H(1)$
+uniformly, and the chance of any intersection in a specified block
+is $o_H(1)$.
+
+At sums with $|D_{[s]_{M_0}}-1|>\eta$, $0<\eta<1/2$, leave all slots
+empty, losing at most a fraction $\rho/\eta$ of the sums.
+Else request $\lfloor g(1-\eta)\bar p_\omega(s)\rfloor$ slots of each
+nonzero pattern. By \eqref{eq:saturation} and continuity of $Q_\alpha$
+the requested count of each row type is at most
+$\mathbb E N_\alpha(s)+o_H(g)$. For any deficient type delete whole
+slots containing that type until the shortfall disappears. Each deletion
+reduces the total positive shortfall by at least one. Thus the expected
+number deleted per retained sum is $O(\sqrt g)+o_H(g)$ by the variance
+estimate, with leading constant independent of the colouring.
+The remaining requests can be filled in any order from their type pools.
+
+Discard a block if two different candidates at retained sums intersect
+or use the same colour edge. For disjoint candidates using the same
+colour edge, the sums must coincide since $M_0>J$. Independence bounds
+the expected number of such ordered pairs in the block by
+\[
+ \sum_{s\ \mathrm{retained}}\ \sum_{e:\,\sum e=[s]_{M_0}}
+                 (Cg d_e)^2
+ \le C^2 Jg^2(1+\eta)\rho .
+\]
+Here the outer sum is within the block. Empty its last $h-1$ sums
+in any case. Inside a surviving block all used colour edges are
+different, so each colour in the union occurs on just one used vertex.
+Another used edge contained in the union would have to repeat a
+colour edge by Lemma~\ref{lem:phase}, hence repeat the very same
+$h$-set, which is impossible.
+
+Finally remove occupied positions near cell boundaries and both ends
+of each adjacent occupied pair. Their expected number is
+$O(1+R^2/H)=o(R)$. With high probability these deletions clear
+only $o(gH)$ slots, since each removed vertex affects at most
+$O(R^{h-1})$ used edges when the total vertex count is $O(R)$.
+Clearing entire slots preserves inducedness. Empty-pattern error
+is bounded by the sum of the other errors. Before the final deletions
+the expected discrepancy in \eqref{eq:plan} is at most a constant times
+\[
+ \eta+\rho/\eta+1/J+1/g+1/\sqrt g+Jg^2\rho+o_H(1).
+\]
+Take $\eta$ small, $J$ large, $g$ large, $\rho$ small and finally $H$
+large. Markov's inequality and the high probability estimates give
+the claimed plans.
+\end{proof}
+
+\subsection{Making the covering requirement uniform over slots}
+For interior demands let $d(t)$ denote their maximum, zero off the
+intervals. Except for $O(1)$ sums whose cells touch a demand endpoint,
+the fraction of slots of length less than $d(s/H)$ tends to zero
+when averaged over sums, by \eqref{eq:plan}. Count all slots at those
+boundary sums as failures. If the total fraction of failures is $\xi$,
+choose $\varepsilon\downarrow0$ with $\xi/\varepsilon\to0$ and keep
+$g'=\lfloor(1-\varepsilon)g\rfloor$ slots at \emph{every} sum,
+renumbering them from zero. Outside $o(H)$ exceptional sums we can keep
+only successful slots. At exceptional sums keep any $g'$.
+This changes normalized quotas by $o(1)$ and increases the normalized
+size bound by a factor $1+o(1)$. We use $g$ again for the reduced
+slot count. With no demands this step can be omitted.

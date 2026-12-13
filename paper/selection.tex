@@ -1,0 +1,229 @@
+\section{Selecting the summands}\label{sec:selection}
+
+How much of $A+A$ can be retained by $A+C$ for a small $C\subset A$?
+See Bollob\'as, Leader and Tiba \cite{BLT} and Fox, Luo, Pham and
+Zhou \cite{FLPZ}. Our regime is $|hA|\asymp |A|^h$ with
+a fixed positive selection proportion. The error below is additive
+on the scale of the original sumset. It gives no sharp estimate
+for a bounded number of selected elements.
+
+For a nonempty finite integer set $A$ put $k=|A|$, $N=|hA|$ and
+take $0A=\{0\}$. For $1\le j\le h$ define
+\[
+ Z_j(C)=\frac{|jC+(h-j)A|}{N},\qquad
+ B_j(b)=\sum_{i=j}^h\binom hi b^i(1-b)^{h-i}.
+\]
+Suppose $k\to\infty$ and $N/\binom kh\to\theta\in(0,1]$.
+All selections $C$ are subsets of $A$. For $0\le s\le k$ with
+$s/k\to\beta$ we have
+\begin{equation}\label{eq:select}
+ \liminf\max_{|C|=s} Z_j(C)\ge B_j(\beta).
+\end{equation}
+Indeed fix one distinct-entry witness per sum whenever possible,
+omitting $O_h(k^{h-1})$ sums. A uniform $s$-set hits at least $j$
+of its entries with probability $B_j(s/k)+O_h(1/k)$ by sampling
+without replacement. Each hit suffices. The difficult issue is
+whether a more careful choice can always do better.
+
+\begin{theorem}[Uniform selection and rigidity]\label{thm:select}
+\emph{(i)} Given an unmarked source $\mu$ of mass $M>0$ and compatible sizes
+$k_n$, there are full-sequence integer realizations of this source
+with the indicated $\theta$ and
+\begin{equation}\label{eq:all}
+ \max_{1\le j\le h}\ \sup_{C\subseteq A_n}
+   |Z_j(C)-B_j(|C|/k_n)|\to0
+\end{equation}
+if and only if $\theta\mu^{*h}/h!\le dt$.
+
+\emph{(ii)} For any sequence with the indicated $\theta$,
+\eqref{eq:all} follows if just the two maxima for $j=1$ and $j=h$
+converge to the bounds in \eqref{eq:select}, each at one interior
+proportion. The two proportions may be different.
+\end{theorem}
+
+In particular, $\mu=dx$ works for every $\theta$ since its convolution powers have density at most one.
+For the half-set example in the introduction take $h=2$, $\mu=2\,dx$
+and $\theta=1/2$.
+
+\subsection{One construction for all selection problems}
+Put $\nu=\mu/M$. Call a symmetric measurable $W:[0,1]^h\to[0,1]$
+feasible if
+\[
+ \int W\,d\nu^{\otimes h}=\theta,\qquad
+ K S_\#(W\nu^{\otimes h})\le dt ,
+\]
+where $S$ is addition. Write $\Psi_j(y_1,\ldots,y_h)$ for the probability
+of at least $j$ successes in independent trials with probabilities $y_i$.
+
+\begin{lemma}\label{lem:kernel}
+For each feasible $W$ there is a full-sequence realization of the
+source, sizes and sumset ratio such that along any subsequence with
+$k_n^{-1}\sum_{a\in C_n}\delta_{a/n}\Rightarrow f\nu$ we have
+\[
+ Z_j(C_n)\longrightarrow
+ \Phi_j(W,f):=\theta^{-1}\int W(x)\Psi_j(f(x_1),\ldots,f(x_h))
+                                  \,d\nu^{\otimes h}(x)
+ \quad(1\le j\le h).
+\]
+\end{lemma}
+
+\begin{proof}
+Sample independent positions of law $\nu$. Given the positions,
+let the $h$-edges succeed independently with probabilities $W(x)$.
+A success has a one-row table, a failure an infinite root. Order the
+labels uniformly and independently, with trivial marks. Give the
+one-row part of the address law the measure $K W\nu^{\otimes h}$ in
+ordered coordinates, recording the corresponding sums. Fill the
+remaining address measure with empty tables. Feasibility and symmetry
+give the address condition and \eqref{eq:root}, so Theorem~\ref{thm:joint}
+applies.
+
+Let $G$ consist of the $h$-sets of distinct vertices whose sum has
+just one unordered representation, counting also possible representations
+with repetition. Only $o(k^h)$ nonempty addresses are missed, since the
+limiting lengths are zero or one and repeats affect $O_h(k^{h-1})$
+addresses. Hence $N\sim|G|\sim\theta k^h/h!$. Uniformly in $C$ we
+can replace each numerator by the count of edges meeting $C$ in at
+least $j$ places, up to $o(k^h)$.
+
+Approximate $W$ in $L^1(\nu^{\otimes h})$ by symmetric continuous
+$0\le W_m\le1$. For $x\in A$, $y\in A^{h-1}$ put
+$F(x,y)=\ind_G(x,y)-W_m(x/n,y/n)$, taking the indicator zero on
+repeats. For independent uniform $x,x',y,y'$ and $|u|,|v|\le1$,
+two applications of Cauchy--Schwarz give the four-cycle test
+(cf.~\cite{CGW})
+\begin{equation}\label{eq:cycle}
+ |\mathbb E F(x,y)u(x)v(y)|^4\le
+ \mathbb E F(x,y)F(x',y)F(x,y')F(x',y').
+\end{equation}
+Repeats among the $2h$ draws cost $O_h(1/k)$. Otherwise the four
+edges are distinct. For fixed $m$ the right side tends to the integral
+of the four corresponding factors $W-W_m$, by joint convergence,
+the clopen one-row event and conditional independence. Its limit
+is at most $\|W-W_m\|_1$ in absolute value.
+
+Test each membership pattern in $C$ and its complement, averaging over
+ordered tuples. Thus replacing $\ind_G$ by $W_m$ costs at most
+$O_{h,\theta}(\|W-W_m\|_1^{1/4})+o_n(1)$ in $Z_j$, uniformly over
+all subsets. Along the stated subsequence $0\le f\le1$ and the
+complement measures tend to $(1-f)\nu$. Taking products against
+$W_m$ gives the integral defining $\Phi_j(W_m,f)$, with the same
+normalizing factor $\theta^{-1}$. Let $m\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:select}]
+For sufficiency in (i) apply Lemma~\ref{lem:kernel} with $W=\theta$.
+Along any subsequence take subsets of largest discrepancy.
+By compactness and domination their measures have a further limit
+$f\nu$. Since $\Phi_j(\theta,f)=B_j(\int f\,d\nu)$, the discrepancy
+tends to zero there. This proves \eqref{eq:all}.
+
+\subsubsection*{Rigidity from the two end tests}
+For a general sequence define $G$ by the same unique-representation
+rule. Let $b_1=s_1/k,b_h=s_h/k$ stay in $[\delta,1-\delta]$.
+Suppose the two maxima are at most $B_j(b_j)+\epsilon$ for $j=1,h$,
+where $\epsilon\ge0$. We show that the left side of \eqref{eq:all}
+is $O_{h,\delta}(\epsilon+k^{h-1}/N)$.
+At any sum with two distinct-entry witnesses a random $s_h$-set
+can contain the second witness and miss a specified point exclusive
+to the first. This adds a probability $(s_h)_h(k-s_h)/(k)_{h+1}\gg_{h,\delta}1$
+(using falling factorials) to that of containing the first. By the upper bound for
+$j=h$, only $O_{h,\delta}(\epsilon N+k^{h-1})$ sums have two such
+witnesses. Hence $G$ again suffices, with normalized error
+$O_{h,\delta}(e)$, $e=\epsilon+k^{h-1}/N$.
+
+Put $T(y)=N^{-1}\sum_{E\in G}\prod_{i\in E}y_i$. At every $0$--$1$
+vector $y$ of mean $b_h$ we have $T(y)\le b_h^h+O(e)$.
+At mean $b_1$ we have $T(1-y)\ge(1-b_1)^h-O(e)$, by the bound on
+edges hitting the selected set and $|G|/N=1+O(e)$.
+Both inequalities extend to all vectors in $[0,1]^k$ with the
+respective means. Indeed, move two fractional coordinates along
+their constant-sum segment to a random endpoint, preserving their
+expectations. Only edges containing both coordinates can change their
+expected contribution, costing $O_h(k^{h-2}/N)$ per step. At most
+$k$ steps suffice, since the total is integral.
+
+Fix $C$, $b=|C|/k$. Put $u_z=z\ind_C+\ind_{A\setminus C}$ and
+$m_z=1-b+bz$. For $1-\delta/2\le z\le1$,
+$b_h u_z/m_z$ and $1-(1-b_1)u_z/m_z$ are legal vectors of the two
+means. The two bounds and homogeneity squeeze
+$T(u_z)=m_z^h+O_{h,\delta}(e)$. Interpolate at $h+1$ fixed distinct
+values of $z$. The coefficient of $z^i$ counts edges meeting $C$
+exactly $i$ times, divided by $N$. All these coefficients therefore
+agree with the binomial probabilities to $O_{h,\delta}(e)$, as claimed.
+
+\subsubsection*{Necessity of the measure bound}
+Under \eqref{eq:all} the preceding argument gives $N-|G|=o(k^h)$
+and the correct induced count for every $C$. Retain points independently
+with probabilities $f(a/n)$ for continuous $0\le f\le1$.
+Taking expectations of the induced count and using concentration
+of the retained proportion gives
+\[
+ n^{-1}\sum_{E\in G}\prod_{a\in E}f(a/n)
+       \to \theta\left(\int f\,d\mu\right)^h/h!.
+\]
+Polarizing by nonnegative linear combinations and using density of
+sums of product tests gives row measure $\theta K_\mu$. The edge sums are distinct, so
+the limiting sum measure $\theta\mu^{*h}/h!$ is bounded by $dt$.
+\end{proof}
+
+\subsection{The fixed-source optimum}
+\begin{proposition}\label{prop:variable}
+The source and $\theta$ are realizable exactly when there is a feasible
+$W$. In that case, for $0\le s_n\le k_n$ with $s_n/k_n\to\beta$,
+\begin{equation}\label{eq:variational}
+ \inf_{(A_n)}\liminf_n\max_{|C|=s_n}Z_j(C)
+ =\min_W\ \max_{\substack{0\le f\le1\\\int f\,d\nu=\beta}}
+ \Phi_j(W,f).
+\end{equation}
+The infimum runs over realizations of the given source, sizes and
+sumset ratio, and the minimum over feasible kernels. Fractional
+selection at atoms is allowed. The left side is attained as a full limit.
+\end{proposition}
+
+\begin{proof}
+Along a subsequence giving the lower limit, select one distinct-entry
+witness per sum when possible. Put mass $k^{-h}$ on each of its
+ordered versions in normalized coordinates. A further weak limit
+is dominated by $\nu^{\otimes h}$ and has symmetric density $W$.
+Its mass is $\theta$ and its sum projection multiplied by $K$ is
+bounded by $dt$, since $Kh!/k^h\sim1/n$ and each sum occurs once. Select independently with probabilities
+$f(a/n)$ for continuous $f$ of the required mean, then adjust to $s_n$
+points. The expected adjustment is $o(k)$ and affects $o(k^h)$
+witnesses in expectation. Counting hit witnesses proves the lower
+bound. Approximation in $L^1(\nu)$, clipping and mixing with zero
+or one to restore the mean give the bound for general $f$.
+
+For the realization in Lemma~\ref{lem:kernel}, the ordered witness
+measure converges to $W\nu^{\otimes h}$ by one-edge convergence on
+the one-row layer, since other addresses contribute $o(1)$. Thus the
+same lower bound holds with this $W$. Along a subsequence giving the
+upper limit, extract maximizing subsets with measures converging to
+$f\nu$. Then $\int f\,d\nu=\beta$ and the lemma gives the matching
+upper bound. This proves the fixed-$W$ optimum.
+
+Both feasible sets are weak-star compact in $L^\infty$ (test the
+measure inequality against nonnegative continuous functions).
+For fixed $W$ the payoff is continuous in $f$ by multilinearity and
+$L^1$ approximation of $W$ by finite sums of product functions.
+For fixed $f$ it is continuous in $W$. Thus the maximum is attained
+and lower semicontinuous in $W$, so a minimizing kernel exists.
+\end{proof}
+\subsection*{Why both tests matter}
+Take $\mu=dx$, $0<\theta<1$, and let $r$ equal $1$ and $-1$ on the
+two halves of $[0,1]$. Both kernels
+\[
+ W_\pm=\theta\pm\frac{c}{\binom h2}\sum_{i<j} r(x_i)r(x_j),
+ \qquad 0<c\le\min(\theta,1-\theta),
+\]
+are feasible since $0\le W_\pm\le1$ and $\mu^{*h}\le dt$.
+For $\int f=\beta$ put $a=\int rf$. The right-hand
+payoffs in \eqref{eq:variational} at $j=h$ and $j=1$ are respectively
+\[
+ \beta^h\pm(c/\theta)\beta^{h-2}a^2,\qquad
+ 1-(1-\beta)^h\mp(c/\theta)(1-\beta)^{h-2}a^2 .
+\]
+Zeroth powers are one. Since $f=\beta$ gives $a=0$, the fixed-kernel
+construction meets the $h$-test for $W_-$ and the first test for
+$W_+$ at every proportion. Selecting the first half beats the other
+guarantee in each case.

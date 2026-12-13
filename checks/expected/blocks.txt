@@ -1,0 +1,9 @@
+block=0 safe probes at empty slots=256 filled=10 outside-block inversions at excluded start=6
+block=1 safe probes at empty slots=262 filled=4 outside-block inversions at excluded start=6
+block=2 safe probes at empty slots=261 filled=5 outside-block inversions at excluded start=6
+block=3 safe probes at empty slots=266 filled=0 outside-block inversions at excluded start=6
+h=2 H=40 J=20 g=3 actual blocks=4 padded total=9 d=19
+absolute determinants: 55219355 1219779477 4662731058 272643288 1614239824 2171137
+targets=19 paired targets=9 exact rows=28
+PASS: slot endpoints (including truncated last), w=0,P-1, carries=0,1.
+Finite probes only. No claim of exhaustive CRT enumeration or asymptotic coverage.

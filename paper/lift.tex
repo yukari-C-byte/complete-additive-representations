@@ -1,0 +1,142 @@
+\section{From one slot to many integer sums}\label{sec:lift}
+
+Fix the plan. We adapt the matrix and lattice construction of the
+Davis project \cite[Lift]{DavisH}. In a covering problem one edge
+suffices per target. Here a slot can be empty or hold many edges. We
+need common targets for all its edges, disjointness between slots and
+the right frequency for each slot. Upper bounds on the number of
+descendants suffice. Omit isolated vertices.
+Since $\sum_\alpha\int Q_\alpha=M^h/h!>0$, sufficiently accurate plans
+have a nonempty slot even after the slot reduction.
+
+\subsection{Parameters and points}
+Order each edge arbitrarily. Pad all $a=hH/J$ blocks (including empty ones) to $b$
+blocks with $b-1\ge ha$. For each vertex $v$ with position $x_v$ use
+a column $X_v=(T_v,Z_{v,1},\ldots,Z_{v,b-1})^\top$ of integer variables.
+Set $d=hb+1$. A $d$ by $b$ integer matrix $U_v$ gives $h$ outputs per
+block and one global output. In an incident block the slot row is zero,
+and the $h-1$ position rows are zero except that row $i$ reads $T_v$
+if $v$ has position $i<h$ in the edge. All rows in other blocks are
+free. Choose the global row to make the sum of all outputs $T_v$.
+
+For an edge concatenate the $h$ matrices, deleting the slot row of its
+block to give a square matrix $W$ of order $hb$. All these matrices
+can be made nonsingular simultaneously. Indeed, for one edge, summing
+all retained rows into the global row gives the sum of the $T$'s.
+Together with its own position rows this determines the $T$'s.
+In any other original block some vertex of the edge is absent by
+inducedness. Assign the rows of that block to fresh $Z$ columns of
+this vertex. There are enough since $b-1\ge ha$. The $h(b-a)$ padding rows can take the remaining $Z$ columns, giving a permutation minor on the
+$Z$'s. The product of the determinant polynomials is therefore nonzero,
+and has a nonzero integer specialization by successive univariate
+interpolation.
+
+Let $D$ be a common multiple of $d!$ and all absolute determinants.
+For large $p\equiv1\bmod D$ use
+\[
+ m_j=p+jD\quad(0\le j<d),\qquad
+ P=\prod_j m_j,\qquad q=\left\lceil(\max_j m_j/g)^{1/h}\right\rceil .
+\]
+Here $P$ denotes a modulus. The $m_j$ are pairwise coprime since each
+prime dividing a difference divides $D$, and each determinant is a
+unit modulo every $m_j$.
+
+Give each vertex an extra input $0\le r_v<q$. Define a vector $O_v$
+with offsets in the incident slot rows. If the edge in that block
+has slot $\ell$ and $v$ is its $i$th vertex, the offset there is
+$q^{i-1}r_v+\ind_{i=h}\ell q^h$. The global offset makes the total
+zero. Other offsets vanish. For a sufficiently large fixed $C$ take
+all integer inputs $X_v\in[-C,p+C]^b$ and all $r_v$. Take as descendants
+the distinct integers
+\begin{equation}\label{eq:crt}
+ L_v=P x_v+\sum_j(P/m_j)(U_v X_v+O_v)_j .
+\end{equation}
+The outputs are signed. Their sum is $T_v$ and each is $O(p)$.
+Thus $L_v/P=x_v+T_v/p+O(1/p)$ by expanding $1/m_j$.
+There are at most $q(p+2C+1)^b\sim(P/g)^{1/h}$ descendants per
+vertex. For every large $n$ choose the largest allowed $p$ with
+$HP\le n$. The next $p$ is $p+D$, so
+$n-HP=O_{\rm plan}(p^{d-1})=o(P)$.
+The spacing and margins in Lemma~\ref{lem:plan} make the descendant
+sets disjoint, inside $I_n$, and in the requested cells after division
+by $n$. Let $A_n$ be their union for now.
+
+\subsection{Allocating targets}
+For each integer $0\le w<P$ let $0\le z_j<m_j$ be determined by
+$(P/m_j)z_j\equiv w\bmod m_j$. These vectors run bijectively through
+the product of the residue intervals. For a block with slot row $o$
+and position rows $c_i$ set $u_i=z_{c_i}/m_{c_i}$ for $i<h$.
+For a nonempty slot $\ell$ at sum $s$ in this block use all $w$ with
+$\ell q^h\le z_o<(\ell+1)q^h$, and assign the target
+\begin{equation}\label{eq:target}
+ y=w+P\left(s+\left\lceil\sum_{i<h}u_i-w/P\right\rceil\right).
+\end{equation}
+There are $(1+o(1))P/g$ choices per slot, since $gq^h/m_o\to1$
+and the last slot thus has
+$m_o-(g-1)q^h\sim m_o/g$ allowed residues. Also $\lfloor y/P\rfloor$
+lies between $s$ and $s+h-1$, in the same block by the end clearance.
+Hence $0\le y<hHP$. From $y$ recover the block, $w$, the slot, and
+$s=\lfloor y/P-\sum_{i<h}u_i\rfloor$. This proves disjointness.
+
+\subsection{Simultaneous solution}
+Consider \emph{any} edge of that slot. The base-$q$ digits of
+$z_o-\ell q^h$ specify its $r_v$ in edge order. Write $O=\sum_{v}O_v$
+on the edge and stack the input vectors as $X$. On rows other than
+$o$ solve
+\[
+ WX\equiv z-O\pmod{\Lambda},\qquad
+ R=W^{-1}\Lambda W=pI+J_0 ,
+\]
+where $\Lambda$ has the retained $m_j$ on its diagonal.
+An explicit solution is $X_0=W^{-1}(I-\Lambda)(z-O)$ on these
+rows. It is integral because all $m_j$ are one modulo $|\det W|$. The matrix $J_0$ is fixed integral since
+$|\det W|$ divides $D$. Thus $X$ may be translated by $R$ times any
+integer vector. Equivalently the coordinates of $Y=R^{-1}X$ may be
+shifted independently by integers. We only need this inclusion in
+the kernel.
+
+Since $WY=\Lambda^{-1}WX$, the first coordinates $Y_i$ of its vertex
+blocks satisfy $Y_i\equiv u_i\bmod 1$ for $i<h$. The slot congruence
+holds by construction. All congruences together and the row sums give
+\[
+ P^{-1}\sum_v L_v=s+\sum_{i=1}^h Y_i+e\equiv y/P\pmod1,
+ \qquad e=\sum_j O_j/m_j=O(1/p).
+\]
+Indeed $WY=\Lambda^{-1}WX$ gives the linear part after summing
+retained rows. The error uses \emph{all} offsets, including the
+deleted slot and other blocks, since $\sum_j O_j=0$ and
+$1/m_j-1/p=O(p^{-2})$. Choose $Y_i=u_i$ for
+$i<h$, then $Y_h=y/P-s-\sum_{i<h}u_i-e$. These are permitted shifts.
+By \eqref{eq:target} the last value is in $[0,1)$ up to $O(1/p)$.
+Take every other coordinate in $[0,1)$. Now $X=(pI+J_0)Y$ lies in
+the stated box for one fixed $C$ valid over all edges and targets,
+and $\sum_v L_v=y$ exactly. Distinct ancestors ensure different
+representations, all with distinct entries. The same $y$ works
+throughout the slot.
+
+\subsection{Counting and covering}
+Each nonempty slot contributes $(1+o(1))/(gH)$ after normalization
+by $n$. Together with \eqref{eq:plan} this gives the quotas, and the
+point bound follows by multiplying the number of vertices by the upper
+bound per vertex. No count of unwanted representations enters here.
+
+For the pointwise option consider $0\le y<hHP$, $m=\lfloor y/P\rfloor$.
+Suppose $[m-h+1,m]$ stays in a single block and avoids the exceptional
+sums in the slot reduction. Recover $w$ and the block coordinates
+from $y$. Since $z_o<gq^h$, the inverse formula gives a slot at a
+sum $s$ in this range and \eqref{eq:target} returns $y$. Away from
+demand boundaries the demand at $s/H$ agrees with that at $y/n$,
+since their distance is at most $h/H+o(1/H)$ at fixed plan.
+If positive, this slot has enough rows. The remaining $m$'s are
+within $h$ places of block starts or exceptional sums, or within
+$2h$ places of scaled demand endpoints. These number
+$O_h(H/J)+o(H)+O(1)$. The tail from $hHP$ to $hn$ has length $o(P)+1$.
+Apply Lemma~\ref{lem:patch} to these intervals of length at most $P$
+for all sufficiently large $n$. Its cost divided by $n^{1/h}$ tends
+to zero as the plan accuracy increases, since the interval count
+is fixed before $n$ grows and its ratio to $H$ tends to zero.
+Adding points preserves every positive requirement.
+
+Increasing the threshold of $n$ for each successive plan proves
+Proposition~\ref{prop:quota} and completes the arithmetic part of the
+argument.\hfill$\square$

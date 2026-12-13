@@ -1,0 +1,339 @@
+\section{Joint observations from the unmarked theorem}\label{sec:laws}
+
+\subsection{Decorated tables and rooted samples}
+Give each integer $a\in A$ one type $z_a=(a/n,\zeta_a)$ in
+$E=[0,1]\times Z$, and write $x(z)$ for its real coordinate.
+The spaces $Z,C$ of vertex and row marks are nonempty compact metric
+spaces. In each table of Section~\ref{sec:basic} replace the entries
+by their types, order the entries of every row, give it a mark in $C$
+and order the rows. Make these choices once, before sampling.
+Write
+\begin{align*}
+ \mathcal W&=E^h\times C,\qquad
+ \cL=\coprod_{r\ge0}\mathcal W^r,\qquad
+ \pi:E^h\longrightarrow E^h/\mathfrak S_h,\\
+ b(w)&=\pi(z_1,\ldots,z_h),\qquad S(w)=\sum_i x(z_i)
+ \quad\text{for }w=(z_1,\ldots,z_h,\gamma).
+\end{align*}
+Use \eqref{eq:limits} with $z_a$ in place of $a/n$ and the
+decorated tables. Here $K_\mu$ acts on unordered vertex types and $I_P$
+counts $b(L_j)$, ignoring row marks. Let $K=M^h/h!$ as before.
+
+\begin{theorem}[Decorated tables]\label{thm:marked}
+Theorem~\ref{thm:table} holds with these conventions, including
+both separate options.
+\end{theorem}
+
+\subsection*{What the vertices see}
+Suppose $M>0$. Sample $m$ labelled vertices uniformly without replacement for
+each fixed $m$. Record their types and, on each $h$-subset of labels (an edge),
+the order of these labels in its row, its own mark, and the rooted table
+$(L_s,j)$ pointing to the row. Use the one-point compactification
+\[
+ \cR=\{\infty\}\cup\coprod_{r\ge1}\big(\mathcal W^r\times\{1,\ldots,r\}\big).
+\]
+At infinity the order of the labels and the row mark remain visible.
+The sampled labels are not attached to the entries of the other rows.
+In particular we do not ask whether a companion in two records is the same
+integer. This choice of observations matters when types coalesce.
+
+Use an infinite array law $\cQ$, equivalently a consistent family of laws,
+with the topology of weak convergence on all finite samples.
+Call it admissible if it is exchangeable under finite relabelling, is
+\emph{dissociated} (the restrictions induced on disjoint finite vertex sets
+are independent), has vertex law $\mu/M$, and its own ordered row agrees
+with the pointed row at every finite root. Write $\cQ_1$ for the law on one
+edge of its ordered row $w$ and root record, forgetting the sampling names.
+
+\begin{theorem}[Joint sampling]\label{thm:joint}
+For $M>0$ one may also prescribe $\cQ$. Keep conditions 1 and 2 of
+Theorem~\ref{thm:table}, with either option and its hypotheses.
+Require admissibility and replace condition 3 by
+\begin{equation}\label{eq:root}
+ K\,\cQ_1|_{\mathrm{finite}}=
+ \int\sum_{j=1}^{|L|}\delta_{(L_j,(L,j))}\dd P(t,L).
+\end{equation}
+These conditions are necessary on subsequences and sufficient on the full sequence.
+\end{theorem}
+
+\subsection*{Necessity and reverse implications}
+Counting as in \eqref{eq:count} proves the decorated necessity.
+Exchangeability is immediate, and disjointness of two fixed samples
+costs $O(1/|A|)$ in probability. Consistency of the own row is closed
+on each finite layer. Counting distinct-entry rows on each such
+layer with $\binom{|A|}h/n\to K$ gives \eqref{eq:root}.
+Conversely the vertex types under an admissible law are independent, so that
+\begin{equation}\label{eq:lost}
+ \Delta_\mu:=K_\mu-I_P=K b_\#(\cQ_1|_{\infty}),
+\end{equation}
+where the map on the right reads the own row.
+Given only Theorem~\ref{thm:marked}'s data, sample independent vertex types.
+On each edge of unordered type $v$ choose a finite root with probability
+$(dI_P/dK_\mu)(v)$ and draw it from the right side of \eqref{eq:root}
+disintegrated over $b(w)=v$. Otherwise choose infinity with an arbitrary
+fixed mark and a uniform order. For finite roots choose uniformly among the
+orders consistent with $w$, including ties. Use independent extra randomness
+for each edge. This yields an admissible law satisfying \eqref{eq:root}.
+For $M=0$ the argument of Section~\ref{sec:prepare}
+applies directly with arbitrary decorations. Forgetting decorations
+recovers the unmarked theorem, since an unmarked table admits a
+measurable enumeration. We prove the forward implications next.
+\subsection{Encoding vertex marks in position}
+\begin{proof}[Proof of Theorem~\ref{thm:marked}]
+Approximate vertex marks by a finite set of colours $1,\ldots,m$
+using a Borel partition of small mesh. Push forward all measures.
+This preserves domination. We show how to spread colours onto disjoint
+parts of the real interval while respecting every exact sum. We keep
+the given orders and row marks in the continuous construction.
+
+Apply the smoothing of Section~\ref{sec:smooth}, including the factor
+$c$, before filling or truncating. Independently colour each of $N$
+equal half-open subintervals uniformly, including $1$ in the last one.
+Write $w_i(x)=m$ if the interval at $x$ has colour $i$, and zero
+otherwise. Multiply the smoothed source density of colour $i$ by $w_i$.
+As $N$ grows at fixed smoothing, integrals against any finite list of
+continuous source tests change by $o(1)$ in probability, since the
+independent interval contributions have variance sum $O(1/N)$.
+
+For one original table and common noise sum $W$, let $\kappa_j$
+be the conditional distribution of its $j$th smoothed row. For a
+row with colours $i_1,\ldots,i_h$ and new coordinates $x'_1,\ldots,x'_h$
+put
+\[
+ B=\prod_{a=1}^h w_{i_a}(x'_a),\qquad Z_j=\int B\,d\kappa_j .
+\]
+Give the table the additional weight $\min(1,Z_1,\ldots,Z_r)$,
+using one for the empty table. Whenever positive, draw its rows
+conditionally independently from $B\,d\kappa_j/Z_j$. The address
+density stays at most one. Each row marginal is bounded by its old
+smoothed marginal times $B$. Since $B$ is symmetric on coloured
+tuples, the product budget of the new source still dominates the
+combined demand.
+
+For almost every $W$ the conditional noise vector has a density in
+the first $h-1$ coordinates on its sum hyperplane. In one draw, or in
+two independent draws from the same $\kappa_j$, all coordinates of
+the resulting positions are pairwise distinct almost surely. Each
+equality cuts out a proper hyperplane, also when $h=2$. Eventually
+these coordinates lie in separate small intervals, where the expected
+product of the weights is one. Dominated convergence, with bound
+$m^{2h}$, gives $\mathbb E_{\rm colours}(Z_j-1)^2\to0$.
+Integrating the sum of the absolute errors over all original rows
+is legitimate since $\int r\,dP\le K$. Thus there is a deterministic
+colouring with arbitrarily small loss of table mass and arbitrarily
+small source test errors. The new conditional choices of rows still
+move each original coordinate by at most $3\delta$.
+
+Fill the remaining address measure with empty tables if there are
+no demands. With demands, first discard any table shorter than
+$d(t')$ at its new address $t'$, where $d$ is the maximum limiting
+requirement. Such losses are confined to bands of width $O_h(\delta)$
+about the finitely many endpoints, since the original constraints
+hold almost everywhere. Write $a(t')$ for the unfilled
+address density and $u(t')=d(t')a(t')$ for the missing row density. Since $d$ is bounded,
+$\int u\le\|d\|_\infty\int a\to0$ by the loss bounds and $c\to1$. Fill address density $a(t')$ with
+tables of length $d(t')$, using for each row $j$ ones, $h-1-j$
+zeros and $t'-j$ on $[j,j+1)$, $0\le j<h$. To pay for them add to
+the unmarked source, for each $a_j=\int_j^{j+1}u(t')\,dt'>0$,
+\[
+ (h!a_j)^{1/h}\left(\delta_0+\delta_1+
+                 a_j^{-1}u(j+x)\,dx|_{[0,1]}\right).
+\]
+One ordered product term suffices. The added mass is $o(1)$.
+Give the added points their interval colours and the added rows any
+order and fixed marks. This creates no atoms on interior cell boundaries.
+For the two outer endpoints use the relative topology of $[0,1]$.
+
+Now forget every decoration and apply Theorem~\ref{thm:table} to these
+data at fixed approximation parameters. Colours are read back from
+the actual coordinates. This is almost everywhere continuous for
+the source and every finite layer, since endpoint intensities are
+dominated by the product budget. Orders and row marks can also be
+restored in law. Here are details to account for ties. On any fixed
+bounded set of layers, partition the unlabelled coloured tables with
+their addresses into small continuity sets in the quotient metric.
+In each cell allocate the actual tables among small Borel classes
+of the target decorated lifts in the target proportions, rounding
+the resulting counts. There are finitely many classes, so after
+normalization the allocation errors tend to zero. Use one target
+representative per nonempty class, match the rows and entries of its
+projection to the actual table and transfer its orders and row marks.
+Use the discrete metric on colours, so matched colours agree.
+Multiplicity in a cell allows arbitrary bijections of the copies.
+Zero-mass cells can be treated arbitrarily. Increasing the cutoff
+and reducing the mesh proves the assertion by tightness.
+
+Taking successively finer tests and colours, smaller smoothing and
+then sufficiently large $N$ and $n$ gives the desired laws.
+Without demands adjust sizes at the end as in
+Section~\ref{sec:prepare}, keeping the decorations on unchanged tables.
+With demands the added sources vanish in the limit and the integer
+lower bounds follow directly from the unmarked theorem.
+\end{proof}
+
+\subsection{A finite approximation that retains conditional probabilities}
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+Write $\nu=\mu/M$. Fix a sample size bound, an error $\epsilon>0$
+and a length cutoff $D$. Partition the type and row-mark spaces
+into small cells with boundaries null for $\nu$ and the own-mark
+marginal respectively. By \eqref{eq:root} the boundary of any such cell is null also for
+every entry or mark on every finite layer, since each row is counted. Record vertex
+cells and the following finite state for each labelled edge.
+Always retain the permutation of its labels and the cell of its
+own mark. At lengths at most $D$ retain also every ordered cell of
+the table and the row index. At greater lengths, including infinity,
+record just the long status in addition to the own information.
+
+Let $p_s(z)$ be the conditional probability of state $s$ given the
+ordered vector $z$ of the $h$ sampled types in label order. Refine
+the input partition to a finite continuity partition $\mathcal B$
+so that the sum over $s$ of the $L^1(\nu^{\otimes h})$ errors in replacing
+$p_s$ by its mean on product cells is below $\epsilon$. This is possible
+by approximation by continuous functions. The output states remain fixed.
+
+For every positive-mass $B\in\mathcal B$ use $m$ auxiliary vertices
+$(B,i)$, $1\le i\le m$. Draw their joint array from $\cQ$ conditional
+on each vertex being in its indicated cell, an event of positive
+probability. Disjoint induced subarrays remain independent and have
+their own conditional laws. Indeed dissociation gives a product law
+on any such groups and the remaining singletons, and the conditioning
+event factors over vertices.
+
+Fixing this finite array gives a lookup rule. For a vertex of type $z$
+take an independent uniform number $i$ and use the vertex $(B(z),i)$.
+Repeated auxiliary vertices on an edge give a failure state $*$.
+Also return $*$ on input cells of zero mass, which have vanishing
+frequency in the integer sets at fixed resolution.
+Transfer the sampled label names equivariantly. A deterministic array
+can be chosen so that on independent numbered types the encoded joint
+laws up to the given sample bound have total variation error $O(\epsilon)$
+and the conditional state probabilities $q_s(z)$ from this rule satisfy
+\begin{equation}\label{eq:conditional}
+ \int\sum_s |q_s(z)-p_s(z)|\,d\nu^{\otimes h}(z)=O(\epsilon),
+ \qquad p_*=0.
+\end{equation}
+Indeed for each fixed input cell list and encoded event average its
+indicator over all number choices. Collisions cost $O(1/m)$, and
+away from collisions the expectation is the true conditional probability
+given those cells. In the variance, disjoint lists of auxiliary vertices
+have zero covariance and overlapping lists have proportion $O(1/m)$.
+There are finitely many tests at this stage. Take $m$ sufficiently
+large for simultaneous approximation, then use the $L^1$ choice of
+$\mathcal B$ for \eqref{eq:conditional}.
+
+\subsubsection*{Putting numbers on the continuous rows}
+For one edge conditional on exact types, couple the target state
+and the lookup state by matching their common masses first. Draw
+the full target record and the lookup numbers conditionally on
+their respective states and types. This is measurable and has
+mismatch probability $O(\epsilon)$. Crucially, given the types the
+numbers still have their independent uniform \emph{marginal} law.
+Average over relabellings for symmetry. Agreement is invariant under
+relabelling, even when types tie.
+
+Read the numbers in the order of the own row. On finite roots,
+disintegrate them given $(t,L,j)$. For each table under $P$, add
+numbers to its rows independently using these kernels, obtaining
+$P'$. For $U_m$ uniform on $\{1,\ldots,m\}$ put $\mu'=\mu\otimes U_m$.
+With $Z_i,I_i$ the types and numbers in the coupling,
+\[
+ I_{P'}=K\,\Pr\big\{\pi((Z_i,I_i)_{i=1}^h)\in\cdot,\ 
+                \text{target root finite}\big\}\le K_{\mu'} .
+\]
+The equality counts each pointed row once by \eqref{eq:root}. The
+inequality uses the product law $(\nu\otimes U_m)^{\otimes h}$
+\emph{before} restriction to finite roots. This argument would not
+justify independent numbering if companion entries carried extra
+identities of actual integers.
+
+\subsubsection*{Reading the common sample}
+Apply Theorem~\ref{thm:marked} to $\mu',P'$, with the required option.
+Keep short tables as they are. On longer tables give each distinct-entry
+row its lookup permutation and a representative of its lookup mark
+cell, using just the own information even if the predicted state is
+short. Use arbitrary legal choices for failures and repeated entries.
+Each actual tuple is treated once, before sampling. Use the numbers for comparison only, erasing them in the output.
+
+The probability that an actual sampled edge is short and disagrees
+with the lookup rule is at most $O(\epsilon)+o_n(1)$. On short
+layers this is a continuity-set test of $P'$ summed over at most
+$D$ roots, divided by the limiting count $K$. Label the sampled
+vertices temporarily in actual row order, using equivariance to test
+agreement. Compare the original state after erasing the numbers.
+Only the pointed row supplies numbers to the lookup rule, so the
+independent numbers on companion rows have no effect. Repeated vertices contribute $o_n(1)$. The bound follows
+from the coupling. Let $S_0,\widehat S_0$ denote actual and predicted shortness. Their
+probabilities differ by $O(\epsilon)+o_n(1)$, since the former tends
+to $K^{-1}\int_{|L|\le D}|L|\,dP$ and the latter is controlled by
+source convergence and \eqref{eq:conditional}. Hence
+\[
+ \Pr(\widehat S_0\setminus S_0)=\Pr(\widehat S_0)-\Pr(S_0)
+        +\Pr(S_0\setminus\widehat S_0)=O(\epsilon)+o_n(1).
+\]
+When both are long the
+own information agrees by construction except at failures, whose
+probability is $O(1/m)+o_n(1)$.
+
+The same numbers are used on all edges incident to a vertex.
+Sampling without replacement gives the product law of the numbered
+input cells in the limit. A union bound over the finitely many edges
+now transfers the entire encoded law. Changing the long tables costs
+at most $2(K+o(1))/D$ on address tests of norm one. The compactified
+root coordinate approaches infinity uniformly above the cutoff.
+Increase the cutoff, shrink the cells and decrease the errors for
+successive finite families of tests and sample sizes. Diagonalizing
+over the resulting thresholds gives a full sequence with the required
+sizes or lower bounds.
+\end{proof}
+\subsection{What the observations miss}
+For $h=2$ the unmarked table law already determines the expected
+response to independent retention with a continuous probability
+$p(x)$ at normalized position $x$. The expected surviving
+sum measure with weight $1/n$ has weak limit
+\[
+ \int\left(1-\prod_{\{x,y\}\in L}(1-p(x)p(y))\right)\delta_t\,dP(t,L).
+\]
+Distinct rows at the same sum use disjoint points and the diagonal
+addresses have negligible mass. Conversely these responses determine
+the unmarked unordered law $P$. Disintegrate over $t$, first for a countable dense family of $p$
+and then for all $p$ by bounded convergence on each finite table.
+At a fixed such $t$ take $p(x)=\sqrt{1-\exp(-f(|2x-t|))}$ for
+continuous nonnegative $f$ on $[0,2]$. The miss probabilities give
+the Laplace functional of the point measure of widths $|x-y|$.
+This determines its law, since nonnegative integer combinations of
+tests give all mixed moments of the exponentials of their negative
+integrals on a compact cube. A countable determining family suffices.
+Sum and width recover each row.
+
+For $h=3$ even the full joint observations may miss actual coincidences
+within a table. For primes $Q>3$ take $n=36Q^3$, $D=3Q$ and
+\[
+ c_i=i+D[i^2]_Q+D^2[i^3]_Q,\qquad
+ A=\{4c_i+e:0\le i<Q,\ e=0,1\}.
+\]
+These points lie in $I_n$. Sums of three $c_i$ have no carries, and
+the first three power sums modulo $Q$ determine the multiset of
+indices by Newton's identities. Reading modulo four, each triple
+of different base indices gives four tables of lengths $1,3,3,1$.
+Repeated indices affect only $O(Q^2)$ addresses and rows.
+In each three-row table any two rows use five points and the three
+together use six. The three rows have identical limiting unordered positions.
+
+Fix orders and take a subsequential limit of the sources, tables
+and arrays by tightness of the tables and compactness of the other coordinates.
+Add independent uniform $[0,1]$ marks to sampled
+vertices, reusing them on their own rows. Give every companion entry
+a fresh independent uniform mark. On the address side give every entry
+an independent such mark. This preserves \eqref{eq:root}, since
+on a single pointed table all marks are independent. The augmented
+array is exchangeable and dissociated. Apply Theorem~\ref{thm:joint}
+and then forget marks. Now only $o(n)$ three-row tables can have
+a repeated point across entries, since equality of marks is closed
+and has limiting probability zero on that layer. After erasing marks the limiting tables and joint observations agree.
+At constant retention $0<p<1$ the hit probability on these
+tables changes from $3p^3-3p^5+p^6$ to $3p^3-3p^6+p^9$. Thus along
+the original subsequence the increase in expected sumset size divided
+by $n$ tends to $p^5(3-4p+p^4)/108>0$, since there are
+$2\binom Q3$ such tables up to lower order. The one-row tables
+contribute equally in the limit, and all other lengths outside
+$\{0,1,3\}$ have negligible address mass in both sequences.

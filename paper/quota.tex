@@ -1,0 +1,162 @@
+\section{A reduction to positive requirements}\label{sec:prepare}
+
+The next principle asks for finitely many lower bounds. In particular,
+its conclusion never forbids a representation. We first establish its
+equivalence to Theorem~\ref{thm:table}, then give its arithmetic proof.
+
+Partition $[0,1]$ into finitely many intervals $B_i$ of positive length
+with a convention assigning each boundary point to one cell. Let $f$ be
+a nonnegative step function constant on each cell, of integral $M$.
+A row type $\alpha$ is an unordered multiset of $h$ cell indices.
+Write $m_i(\alpha)$ for their multiplicities. The supply density of
+this type is
+\begin{equation}\label{eq:supply}
+ Q_\alpha=
+ \frac{\mathop{*}_{i}\,(f\ind_{B_i})^{*m_i(\alpha)}}
+ {\prod_i m_i(\alpha)!},
+\end{equation}
+omitting zero powers. This is the sum density of the corresponding
+part of $K_{f\,dx}$. It is continuous since $h\ge2$.
+A pattern $\omega$ asks for $n_\alpha(\omega)$ rows of each type,
+with nonnegative integer counts and length $\sum_\alpha n_\alpha(\omega)$.
+Use a finite set of patterns including zero. Let $p_\omega(t)$
+be measurable probabilities summing to one such that
+\begin{equation}\label{eq:saturation}
+ \sum_\omega n_\alpha(\omega)p_\omega(t)=Q_\alpha(t)
+ \quad\text{for all $\alpha$, a.e. on $[0,h]$.}
+\end{equation}
+
+\begin{proposition}[Finite pattern packing]\label{prop:quota}
+For every such input there are sets $A_n\subset I_n$ with
+$\limsup |A_n|/n^{1/h}\le M$. Each nonzero $\omega$ can be assigned
+a set of integer sums $D_{\omega,n}$, all these sets disjoint, with
+\[
+ \liminf_{n\to\infty}|D_{\omega,n}|/n
+       \ \ge\ \int_0^h p_\omega(t)\,dt .
+\]
+At each assigned sum there are at least the requested numbers of
+different rows of the indicated types, read using $a/n$.
+Optionally, prescribe finitely many fixed closed subintervals of $(0,h)$ and fixed
+demands $d$ on them. If the kernel gives probability one to patterns of length
+at least $d$ almost everywhere on each corresponding interval, every integer sum normalized into the interval can be required
+to have at least $d$ distinct-entry rows for all large $n$.
+\end{proposition}
+
+There is no prescribed distribution of the points or of the addresses
+within a pattern. Only the total quotas enter. Conversely the unmarked
+theorem implies this proposition. Given $t,\omega$, choose each requested
+row from its part of the budget conditioned on sum $t$. Equation
+\eqref{eq:saturation} gives exactly the full budget. Cell boundaries are
+null, so recovery gives the quotas by reading the complete pattern.
+Round demand endpoints outwards and use the distinct-entry option.
+Interior capacity eventually exceeds every fixed demand by
+Lemma~\ref{lem:patch}. This reverse implication plays no role in
+the arithmetic proof.
+
+\subsection{Exhaustion and the return to exact tables}
+Assume Proposition~\ref{prop:quota}. At every assigned sum select
+exactly the requested rows. The number of selected rows divided by
+$n$ has lower limit at least
+\[
+ \sum_\alpha\int Q_\alpha(t)\,dt=M^h/h!.
+\]
+The total, $\binom{|A_n|+h-1}{h}/n$ in these units, has upper limit at
+most the same number. Consequently $|A_n|/n^{1/h}\to M$, every nonzero
+quota is attained up to $o(n)$, and all unselected rows together number
+$o(n)$. Thus the complete pattern frequencies are correct, including
+the empty one. Moreover the rows lying entirely in $B_i$ require at
+least $(\int_{B_i} f)^h/h!$ in the same units. Counting all multisets
+in that cell forces the normalized point count there to have lower
+limit at least $\int_{B_i}f$. Summing forces equality in every cell.
+
+There is no loss in imposing equality in \eqref{eq:saturation}.
+Suppose instead the demand is bounded above by the supply. Write
+$u_\alpha$ for the residual densities and $u=\sum u_\alpha$.
+Choose an integer $R>\|u\|_\infty$. At $t$, with probability $u(t)/R$,
+append $R$ rows of a single type chosen with probabilities
+$u_\alpha(t)/u(t)$, doing nothing if $u=0$. This produces a finite
+list satisfying equality, preserves every lower bound on length
+and changes at most $\int u/R$ of the address mass. The order of
+limits matters. We recover the augmented list at fixed $R$ before
+increasing $R$. Discarding spare tuples separately at the integer
+level would require control of their sums.
+
+\subsection{Smoothing and discretization}\label{sec:smooth}
+For general $\mu,P$ use $0<\delta<1/8$, $c=1-4\delta$ and a smooth
+probability density $\psi$ supported in $(-\delta,\delta)$.
+Replace $x$ by $cx+2\delta+\xi$ with noise density $\psi$ to obtain
+$\mu_\delta$. For a table at $t$ choose one $W$ with density $\psi^{*h}$,
+moving the address to $ct+2h\delta+W$. For each row independently
+given $W$, apply the same affine change to its entries with independent
+noises conditioned to sum to $W$. Each single row thus receives product
+noise, and all sums agree exactly. This operation also applies to
+empty tables. It commutes with forgetting order, using any measurable
+enumeration before adding noise.
+
+Multiply the transported table measure by $c$. The address density is
+at most one by the affine Jacobian, and the row intensity is dominated
+by $K_{\mu_\delta}$ by the single-row calculation. Each coordinate
+moves by at most $3\delta$, each address by at most $3h\delta$.
+At distance greater than $3h\delta$ from $0,h$ the address density
+is exactly one, since every inverse shift stays in the domain.
+This smoothing preserves lengths and can carry arbitrary marks unchanged.
+We use it again in Section~\ref{sec:laws}.
+
+For the present proof fill the remaining address density with empty
+tables and truncate to $D$ rows by measurable enumeration, with $D$
+positive and at least the largest demand. Truncation only decreases the row
+measure and changes at most $K/D$ of the address mass. Each demand
+still holds almost everywhere on $[a+4h\delta,b-4h\delta]$ when nonempty.
+
+Majorize the continuous density of $\mu_\delta$ by cell suprema on an
+arbitrarily fine interval partition. The increase of mass can be made
+arbitrarily small. Classifying rows into cells gives the inequality
+version of \eqref{eq:saturation}. Apply the augmentation and the
+proposition. On the original bounded layers each entry of a matched
+table moves by at most the mesh between two readings of its cells.
+Even though the quotas give only totals, any one row then places the
+address to within $h$ times the mesh. For a continuous test first
+subtract its value on the empty table at the same address. The subtracted
+term converges by the address marginal. The remaining test is controlled
+by uniform continuity on the first $D$ layers, the mass of augmented
+tables, and the $o(n)$ unselected rows. This argument compares frequencies
+by pattern, including when an augmented pattern has other origins.
+The cell counts give the source convergence in the same way.
+
+\subsection{Filling the ends of intervals}
+Here and below we use the following elementary construction.
+\input{patch}
+For the original demands, only a bounded number of intervals of length
+$O_h(\delta n)+o(n)+O(1)$ remain after imposing the interior conditions.
+This includes moving endpoints and intervals of limiting length zero.
+Lemma~\ref{lem:patch} adds $O(\delta^{1/h} n^{1/h})+o(n^{1/h})$ points.
+At overlaps take the largest demand, using full capacity near the two
+physical ends. Without demands we can instead add or remove points
+to reach the prescribed size. Changing $o(n^{1/h})$ points of a set
+of size $O(n^{1/h})$ affects only $o(n)$ rows and hence $o(n)$ addresses.
+
+For clarity, choose $D$ large for the target tails, then $\delta$ small,
+the mesh small for this smoothing and $R$ large for this step function.
+At these fixed choices all conclusions hold to the required accuracy
+for every sufficiently large $n$. Use successively increasing thresholds
+for a countable determining family on the compact layers, with tightness
+from \eqref{eq:count}. This gives the stated small-order changes and
+proves Theorem~\ref{thm:table} from the proposition. When $M=0$ there
+are only empty limiting tables, and only shrinking intervals can require
+positive counts. The same lemma or any compatible sizes suffice.
+
+\subsection*{A finite description of the input}
+One may even restrict to piecewise polynomial probabilities. Add the
+normalization row in \eqref{eq:saturation} and forbid columns violating
+the local demands. Each feasible vector is a measurable mixture of
+solutions on independent columns. Indeed on each dependent support
+fix a null direction and split at the two endpoints of its feasible
+segment, reducing the support. The finitely many independent solutions
+are piecewise polynomial by fixed left inverses and \eqref{eq:supply}.
+Cut at demand endpoints, polynomial breakpoints and roots so feasibility
+is constant on each open piece. Subdivide finely and use the feasible
+solutions successively for fractions of each subinterval equal to their
+average mixing weights there. The oscillations of the polynomial
+solutions tend uniformly to zero on these subintervals, so all quota
+integrals are approximated.
+A diagonal choice recovers the original lower bounds.

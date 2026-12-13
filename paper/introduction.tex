@@ -1,0 +1,80 @@
+\section{Introduction}
+
+Which sums survive if we keep only the elements of $A\subseteq\{0,\ldots,n\}$
+in a given interval? At a fixed sum, all pairs have the same midpoint.
+What matters is whether even the narrowest pair fits in the interval.
+If we can choose the elements to keep, there is a further issue.
+A single point can be indispensable for many sums.
+
+\subsection*{Complete tables}
+The exact multiplicities of all sums determine a finite nonempty set.
+For $h$ summands the smallest sum gives the smallest element $a$,
+and at a first disputed element $b$ one can check $(h-1)a+b$.
+Passage to a weak limit loses this information. For pairs, two limits
+can agree on the multiplicity distribution at almost every macroscopic
+sum and even on the joint multiplicities in a uniform sample of
+any fixed number of distinct vertices. Yet the infimum of the normalized
+second moment
+is $9/22$ in one example and at least $10/22$ in the other
+(Proposition~\ref{prop:clusters}).
+
+We therefore record the entire table at each sum, with one row per
+unordered representation, allowing repetition. At the scale
+$|A|\sim M n^{1/h}$ the numbers of tuples and possible addresses are
+comparable. Our first main result, Theorem~\ref{thm:table}, says that
+any distribution of tables respecting the addresses, the sums and
+the supply of tuples can be realized at every sufficiently large
+integer scale. For atomless sources, optimizing how rows occur together gives sharp bounds
+for the interval question, attained in each direction simultaneously
+for all intervals (Theorem~\ref{thm:interval}).
+
+\subsection*{Arbitrary subsets}
+Our second main result, Theorem~\ref{thm:select}, characterizes when
+a given source and sumset ratio admit sets on which every subset
+attains the asymptotic binomial guarantee obtained by testing one
+representation per sum. For instance, there are sets of
+size $\sim2\sqrt n$ with $|A+A|\sim n$ for which \emph{every} half-set
+$C$ retains fractions $3/4+o(1)$ in $A+C$ and $1/4+o(1)$ in $C+C$.
+In every order the conclusion is uniform over sizes. Two tests of
+the best possible selections suffice to force it.
+
+\subsection*{Proof strategy}
+Proposition~\ref{prop:quota} asks only for lower bounds on the numbers
+of sums carrying specified finite patterns. We spend all unused tuple
+mass on a small fraction of the tables. Then the point count forces
+the absence of extra rows at almost all sums, and even forces the
+distribution of the points. Sections~\ref{sec:packing} and~\ref{sec:lift}
+prove the proposition independently. To handle arbitrary subsets we
+must also control intersecting tuples. Section~\ref{sec:laws} encodes
+vertex marks in position and couples one sampled row to a finite rule
+shared by all the tuples. The reductions concern existence for each
+admissible input. They need not preserve a given integer realization.
+
+\subsection*{Related work and attribution}
+Nathanson \cite{Nath} prescribes representation functions with finite
+zero set on the integers. See also Cilleruelo and Nathanson \cite{CN},
+Hegarty \cite{Heg} and T\'afula \cite{Taf} for density conditions,
+linear forms and growth rates. Our targets are weak limits in finite
+nonnegative windows. They impose no nesting or pointwise upper bound.
+Jeong and Miller \cite{JM} study typical images of sparse random sets.
+Continuous convolution bounds occur in generalized Sidon problems and
+difference covers \cite{CRV,Kravitz}.
+
+Private subspaces for matchings appear in the anonymous restricted
+ruler manuscript \cite{Ruler}. Earlier constructions of Discovery Lab
+use difference sets, alternative representations and synchronized carries
+for restricted bases \cite{LabOne} and large occupation for quasi-Sidon
+sets \cite{LabTwo}. The closest arithmetic antecedents are the public candidate
+proofs of the Cinna Davis project, which reports work with
+GPT-6.2 Astra \cite{DavisTwo,DavisBase,DavisH}. We use their slots, position coordinates
+and common direction for simultaneous differences. Section~\ref{sec:lift} adapts the
+matrices, lattice and coarse-sum recovery of \cite[Lift]{DavisH}.
+We give the arguments in full.
+We allocate entire patterns to common targets in each slot with the
+required frequencies, then recover complete table laws by saturation. We claim no priority for the underlying
+lifting machinery or the classical extremal limits below.
+
+Exchangeability and independence on disjoint samples are familiar in
+graph and hypergraph limits \cite{DJ,Austin}. Empirical approximation
+of abstract arrays has its own laws of large numbers \cite{Davezies}.
+Our task is to realize the joint laws by addition in a single set of integers.

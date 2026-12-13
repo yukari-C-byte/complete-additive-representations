@@ -1,0 +1,111 @@
+\section{Complete tables}\label{sec:basic}
+
+Fix $h\ge2$ and put $I_n=\{0,\ldots,n\}$. A row is a multiset of $h$
+points of $[0,1]$. Write $V=[0,1]^h/\mathfrak S_h$ for the row space,
+$\pi$ for the quotient map and $S$ for summation. A table is a finite
+multiset of rows, including possibly the empty multiset. Give each
+length layer the finite quotient topology and take their disjoint union.
+Thus one can measure distance on a fixed layer by the least maximum
+coordinate discrepancy over matchings of the rows and their entries.
+Use weak convergence of finite measures against bounded continuous tests.
+
+For $A\subset I_n$ put one row at $s$ for each unordered choice of $h$
+elements of $A$ summing to $s$, with repetition allowed. Divide each
+entry by $n$. Call the resulting table $L_s$ and its length $r_s$.
+Although actual rows in one table are different, their limits may coincide.
+Write
+\begin{equation}\label{eq:limits}
+ \mu_n=n^{-1/h}\sum_{a\in A}\delta_{a/n},\qquad
+ P_n=n^{-1}\sum_{s=0}^{hn}\delta_{(s/n,L_s)} .
+\end{equation}
+For candidate limits $\mu,P$ define
+\[
+ M=\|\mu\|,\qquad K=M^h/h!,\qquad
+ K_\mu=\pi_\#\mu^{\otimes h}/h!,\qquad
+ I_P=\int\sum_{v\in L}\delta_v\,dP(t,L).
+\]
+The sum counts copies. We call $K_\mu$ the product budget.
+
+\begin{theorem}[Unmarked recovery]\label{thm:table}
+Finite nonnegative measures $\mu,P$ occur as limits of \eqref{eq:limits}
+along a subsequence if and only if
+\begin{enumerate}
+\item the address marginal of $P$ is Lebesgue measure on $[0,h]$,
+\item almost surely every row $v$ in the table at $t$ satisfies $S(v)=t$,
+\item $I_P\le K_\mu$ as measures on $V$.
+\end{enumerate}
+In that case there is a realization for the full sequence of integers $n$.
+\end{theorem}
+
+\subsection*{Two separate options}
+In the first version we may prescribe any nonnegative integers $k_n$
+with $k_n/n^{1/h}\to M$ and require $|A|=k_n$ for all sufficiently large $n$.
+In the second, give finitely many intervals $[a_n,b_n]\subset I_{hn}$
+with integer endpoints, $a_n/n\to a$, $b_n/n\to b$. Each has a fixed
+integer demand $d\ge0$, counting either all rows or just rows with
+distinct entries. Require at least $d$ such rows at every integer in
+the interval, capped at the corresponding capacity of $I_n$.
+The only additional condition is $|L|\ge d$ almost everywhere over
+$[a,b]$ for each demand. Here $|A|=M n^{1/h}+o(n^{1/h})$.
+An interval shrinking to a point imposes no limiting condition.
+Even one point below the minimum size of a basis may preclude coverage,
+so the two options cannot in general be combined.
+
+\subsection*{Counting}
+Put $k=|A|=O(n^{1/h})$. There are $O_h(k^{h-1})$ ordered tuples
+with a repeated vertex. Each unordered tuple with distinct vertices
+occurs $h!$ times before projection. Hence
+\begin{equation}\label{eq:count}
+ I_{P_n}=K_{\mu_n}+\epsilon_n,\qquad
+ \epsilon_n\ge0,\qquad \|\epsilon_n\|=O_h(k^{h-1}/n)=o(1).
+\end{equation}
+This explains the factor even at atoms. The address marginal is a
+Riemann sum and the sum condition is closed. Testing nonnegative
+continuous row functions first on $|L|\le D$ and increasing $D$
+proves domination. The demand condition follows on compact subintervals
+of the interiors, where the distinct-entry capacity tends uniformly
+to infinity by Lemma~\ref{lem:patch}. These arguments prove necessity.
+They also give tightness of tables, since mass above $D$ is at most
+$(K+o(1))/D$ when $\mu_n\Rightarrow\mu$.
+
+Subtracting the finite layers gives, for every realization,
+\begin{equation}\label{eq:tail}
+ \lim_{D\to\infty}\lim_{n\to\infty}
+ \frac1n\sum_{s:r_s>D}\sum_{v\in L_s}\delta_v
+ =\Delta_\mu:=K_\mu-I_P
+\end{equation}
+weakly. Thus $\Delta_\mu=0$ is equivalent to uniform integrability
+of the lengths. The missing measure may be diffuse. With $h=2$,
+$n=q^4$ and $A=\{i q^3+j:0\le i,j<q\}$ the source tends to Lebesgue
+measure while at most $(2q-1)^2$ sums occur.
+
+\subsection*{Forgetting the rows}
+A measurable probability kernel $(p_r(t))_{r\ge0}$ is a possible
+conditional length law if and only if
+\begin{equation}\label{eq:mult}
+ m(t):=\sum_r r p_r(t)\le g(t):=
+ \frac{d(\mu^{*h}/h!)_{\rm ac}}{dt}(t)\quad\text{a.e.}
+\end{equation}
+Necessity follows by pushing forward under $S$. Conversely, disintegrate
+$K_\mu$ over the sum. Draw the prescribed length and draw its rows
+independently from the conditional law. The demand measure $m(t)\,dt$
+is dominated by the sum marginal, so this uses a submeasure of the
+budget. Apply Theorem~\ref{thm:table}. We use only disintegrations on
+standard Borel spaces.
+
+In particular the largest occupation density at fixed source is
+$\min(1,g)$, attained by a Bernoulli length. Maximizing its integral
+over sources of mass $M$ gives the limiting maximum of $|hA|/n$
+at any compatible sizes, by subsequential compactness and recovery
+(cf.~\cite{Pikh,DavisTwo} for pairs). Similarly the minimum size for
+$I_n\subseteq hA$, divided by $n^{1/h}$, tends to
+\[
+ \min\{\|\mu\|:\mu\text{ on }[0,1],\
+                \mu^{*h}\ge h!\,dt|_{[0,1]}\}.
+\]
+Use length one on $[0,1]$, zero elsewhere and the pointwise option.
+Every required sum is possible and zero is counted. Compactness gives
+necessity and attainment, and a large multiple of $\delta_0+dx$ is
+feasible. Adding zero converts at most $h$ summands to exactly $h$
+at cost at most one point (cf.~\cite{DavisBase,DavisH}).
+This formula gives no numerical evaluation.

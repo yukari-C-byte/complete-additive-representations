@@ -1,0 +1,13 @@
+saturation h=2 types=6 bins=24 total=2 pure-cell claims OK; lost mass <= 1/64
+saturation h=3 types=10 bins=36 total=4/3 pure-cell claims OK; lost mass <= 1/96
+saturation h=4 types=15 bins=48 total=2/3 pure-cell claims OK; lost mass <= 1/192
+saturation h=5 types=21 bins=60 total=4/15 pure-cell claims OK; lost mass <= 1/480
+colours N= 2 cases=    4 Var(Z00)=3 Var(Z01)=1 mean common loss=1
+colours N= 4 cases=   16 Var(Z00)=3/2 Var(Z01)=1/2 mean common loss=3/4
+colours N= 6 cases=   64 Var(Z00)=1 Var(Z01)=1/3 mean common loss=5/8
+colours N= 8 cases=  256 Var(Z00)=3/4 Var(Z01)=1/4 mean common loss=31/64
+colours N=10 cases= 1024 Var(Z00)=3/5 Var(Z01)=1/5 mean common loss=117/256
+colours N=12 cases= 4096 Var(Z00)=1/2 Var(Z01)=1/6 mean common loss=431/1024
+colours N=14 cases=16384 Var(Z00)=3/7 Var(Z01)=1/7 mean common loss=1617/4096
+colours N=16 cases=65536 Var(Z00)=3/8 Var(Z01)=1/8 mean common loss=5783/16384
+Finite checks only. No asymptotic or integer recovery assertion tested.
