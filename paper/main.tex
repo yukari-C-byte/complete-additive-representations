@@ -2,7 +2,7 @@
 \usepackage{discovery-lab}
 \hypersetup{pdfauthor={Discovery Lab},
   pdftitle={Complete Additive Representations in Sparse Integer Sets},
-  pdfsubject={Discovery Lab research manuscript, version 1.0.0},
+  pdfsubject={Discovery Lab research manuscript, version 1.0.1},
   pdfkeywords={Representation functions, sumsets, exchangeable arrays}}
 \newcommand{\cQ}{\mathcal Q}
 \newcommand{\cL}{\mathcal L}
@@ -12,24 +12,30 @@
 \newcommand{\davistree}[2]{\href{https://github.com/1337isnot1337/solved-conjectures/tree/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/#1}{#2}}
 \title[Complete additive representations]{Complete Additive Representations\\in Sparse Integer Sets}
 \author{Discovery Lab}
-\thanks{Discovery Lab is an independent project for AI-driven research under human supervision.}
 \subjclass[2020]{Primary 11B13}
 \keywords{Representation functions, sumsets, exchangeable arrays}
-\date{December 13, 2026. Research manuscript, version 1.0.0.}
+\date{December 16, 2026. Research manuscript, version 1.0.1.}
 \begin{document}
 \begin{abstract}
 For fixed $h\ge2$, we characterize the weak limits of complete tables
 of unordered $h$-term representations from integer sets of size
-$\sim M n^{1/h}$ in $[0,n]$. Once the address and sum conditions hold,
-the only constraint is that the combined row measure be dominated by
-the unordered product measure of the summands (with factor $1/h!$). We prove sufficiency
-by packing finite patterns and exhausting the supply of tuples.
-We then characterize when every subset of the summands retains the
-binomial proportion of sums, uniformly over all subset sizes. Equality in two tests
-at possibly different interior proportions forces this uniform law.
-For pairs we obtain simultaneous sharp bounds for interval restrictions
-at atomless sources and separate the infima of the normalized second
-moment for two laws with identical multiplicity statistics.
+$\sim M n^{1/h}$ in $[0,n]$. Each table lists all representations of a
+given sum, allowing repeated summands. The marginal on normalized
+target sums, including those with empty tables, must be Lebesgue
+measure on the full range of sums. Almost surely, every row must
+sum to its target. The only further
+condition is that the aggregate row measure be dominated by the
+product measure of the summands projected onto unordered tuples
+and scaled by $1/h!$. We prove sufficiency by packing finite patterns
+and exhausting the supply of tuples.
+We then characterize the sources and sumset ratios admitting sequences
+along which every subset attains the binomial bounds asymptotically.
+Asymptotic equality in two extremal tests at possibly different
+interior proportions forces this law uniformly over all subset sizes.
+For pairs with an atomless source we obtain sharp bounds for interval
+restrictions, each attainable simultaneously for all intervals.
+We also exhibit two laws with identical multiplicity statistics but
+different infima of the normalized second moment.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -43,6 +49,7 @@ moment for two laws with identical multiplicity statistics.
 \input{joint}
 \input{selection}
 \input{verification}
+\newpage
 \bibliographystyle{amsplain}
 \bibliography{references}
 \end{document}

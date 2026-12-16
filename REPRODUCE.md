@@ -1,4 +1,4 @@
-# Reproducing version 1.0.0
+# Reproducing the finite checks and building the paper
 
 The programs work offline. Extract the full source archive and run the commands from the directory containing [VERSION.json](VERSION.json). Use a writable temporary directory. The reference run used CPython 3.12.7. Python 3.10 or later is required. The Python programs use only the standard library.
 
@@ -43,3 +43,5 @@ python -I -B -X utf8 paper/build.py --output ../rebuilt.pdf
 ```
 
 This leaves the distributed PDF untouched. Typesetting requires neither computational output nor internet access.
+
+The build retains the fixed timestamp of the first edition for reproducibility. The revision date appears on the first page.

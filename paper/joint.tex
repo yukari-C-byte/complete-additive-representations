@@ -58,15 +58,16 @@ These conditions are necessary on subsequences and sufficient on the full sequen
 
 \subsection*{Necessity and reverse implications}
 Counting as in \eqref{eq:count} proves the decorated necessity.
-Exchangeability is immediate, and disjointness of two fixed samples
-costs $O(1/|A|)$ in probability. Consistency of the own row is closed
-on each finite layer. Counting distinct-entry rows on each such
+Exchangeability is immediate, and two independent samples of fixed
+sizes intersect with probability $O(1/|A|)$. Agreement between the
+edge's own row and the pointed row is a closed condition on each
+finite layer. Counting distinct-entry rows on each such
 layer with $\binom{|A|}h/n\to K$ gives \eqref{eq:root}.
 Conversely the vertex types under an admissible law are independent, so that
 \begin{equation}\label{eq:lost}
  \Delta_\mu:=K_\mu-I_P=K b_\#(\cQ_1|_{\infty}),
 \end{equation}
-where the map on the right reads the own row.
+where the map on the right reads the edge's own row.
 Given only Theorem~\ref{thm:marked}'s data, sample independent vertex types.
 On each edge of unordered type $v$ choose a finite root with probability
 $(dI_P/dK_\mu)(v)$ and draw it from the right side of \eqref{eq:root}
@@ -182,7 +183,8 @@ cells and the following finite state for each labelled edge.
 Always retain the permutation of its labels and the cell of its
 own mark. At lengths at most $D$ retain also every ordered cell of
 the table and the row index. At greater lengths, including infinity,
-record just the long status in addition to the own information.
+retain only the label order, the edge's own mark cell and the fact
+that the table is long.
 
 Let $p_s(z)$ be the conditional probability of state $s$ given the
 ordered vector $z$ of the $h$ sampled types in label order. Refine
@@ -231,7 +233,7 @@ numbers still have their independent uniform \emph{marginal} law.
 Average over relabellings for symmetry. Agreement is invariant under
 relabelling, even when types tie.
 
-Read the numbers in the order of the own row. On finite roots,
+Read the numbers in the order of the edge's own row. On finite roots,
 disintegrate them given $(t,L,j)$. For each table under $P$, add
 numbers to its rows independently using these kernels, obtaining
 $P'$. For $U_m$ uniform on $\{1,\ldots,m\}$ put $\mu'=\mu\otimes U_m$.
@@ -250,8 +252,9 @@ identities of actual integers.
 Apply Theorem~\ref{thm:marked} to $\mu',P'$, with the required option.
 Keep short tables as they are. On longer tables give each distinct-entry
 row its lookup permutation and a representative of its lookup mark
-cell, using just the own information even if the predicted state is
-short. Use arbitrary legal choices for failures and repeated entries.
+cell, using only these two parts of the prediction even if the rule
+predicts a short table. Use arbitrary legal choices for failures and
+repeated entries.
 Each actual tuple is treated once, before sampling. Use the numbers for comparison only, erasing them in the output.
 
 The probability that an actual sampled edge is short and disagrees
@@ -270,8 +273,8 @@ source convergence and \eqref{eq:conditional}. Hence
  \Pr(\widehat S_0\setminus S_0)=\Pr(\widehat S_0)-\Pr(S_0)
         +\Pr(S_0\setminus\widehat S_0)=O(\epsilon)+o_n(1).
 \]
-When both are long the
-own information agrees by construction except at failures, whose
+When both are long, the label order and mark cell agree by
+construction except at failures, whose
 probability is $O(1/m)+o_n(1)$.
 
 The same numbers are used on all edges incident to a vertex.

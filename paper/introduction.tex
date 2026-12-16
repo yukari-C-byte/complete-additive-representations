@@ -24,9 +24,10 @@ $|A|\sim M n^{1/h}$ the numbers of tuples and possible addresses are
 comparable. Our first main result, Theorem~\ref{thm:table}, says that
 any distribution of tables respecting the addresses, the sums and
 the supply of tuples can be realized at every sufficiently large
-integer scale. For atomless sources, optimizing how rows occur together gives sharp bounds
-for the interval question, attained in each direction simultaneously
-for all intervals (Theorem~\ref{thm:interval}).
+integer scale. For atomless sources, optimizing how rows occur together
+gives sharp bounds for the interval question. One sequence attains
+the upper bounds for all intervals simultaneously, and another
+attains all the lower bounds (Theorem~\ref{thm:interval}).
 
 \subsection*{Arbitrary subsets}
 Our second main result, Theorem~\ref{thm:select}, characterizes when
@@ -35,16 +36,17 @@ attains the asymptotic binomial guarantee obtained by testing one
 representation per sum. For instance, there are sets of
 size $\sim2\sqrt n$ with $|A+A|\sim n$ for which \emph{every} half-set
 $C$ retains fractions $3/4+o(1)$ in $A+C$ and $1/4+o(1)$ in $C+C$.
-In every order the conclusion is uniform over sizes. Two tests of
-the best possible selections suffice to force it.
+For each fixed order the error is uniform over all subset sizes.
+Asymptotic equality in two extremal tests suffices to force this law.
 
 \subsection*{Proof strategy}
 Proposition~\ref{prop:quota} asks only for lower bounds on the numbers
-of sums carrying specified finite patterns. We spend all unused tuple
-mass on a small fraction of the tables. Then the point count forces
-the absence of extra rows at almost all sums, and even forces the
-distribution of the points. Sections~\ref{sec:packing} and~\ref{sec:lift}
-prove the proposition independently. To handle arbitrary subsets we
+of sums carrying specified finite patterns. We assign the unused tuple
+mass to a small fraction of the tables. The point count then rules out
+extra rows at almost all sums and determines the limiting distribution
+of the points. Sections~\ref{sec:packing} and~\ref{sec:lift} together
+prove the proposition by packing patterns on a grid and lifting them
+to the integers. To handle arbitrary subsets we
 must also control intersecting tuples. Section~\ref{sec:laws} encodes
 vertex marks in position and couples one sampled row to a finite rule
 shared by all the tuples. The reductions concern existence for each
@@ -64,15 +66,16 @@ Private subspaces for matchings appear in the anonymous restricted
 ruler manuscript \cite{Ruler}. Earlier constructions of Discovery Lab
 use difference sets, alternative representations and synchronized carries
 for restricted bases \cite{LabOne} and large occupation for quasi-Sidon
-sets \cite{LabTwo}. The closest arithmetic antecedents are the public candidate
-proofs of the Cinna Davis project, which reports work with
-GPT-6.2 Astra \cite{DavisTwo,DavisBase,DavisH}. We use their slots, position coordinates
-and common direction for simultaneous differences. Section~\ref{sec:lift} adapts the
-matrices, lattice and coarse-sum recovery of \cite[Lift]{DavisH}.
-We give the arguments in full.
-We allocate entire patterns to common targets in each slot with the
-required frequencies, then recover complete table laws by saturation. We claim no priority for the underlying
-lifting machinery or the classical extremal limits below.
+sets \cite{LabTwo}. Our arithmetic construction builds on the candidate
+proofs developed under the direction of Cinna Davis with OpenAI Codex
+\cite{DavisTwo,DavisBase,DavisH}. We use their slots, position coordinates
+and common direction for simultaneous differences. Section~\ref{sec:lift}
+adapts the matrices, lattice and coarse-sum recovery of \cite[Lift]{DavisH}.
+We give the arguments in full. Here all the rows of a prescribed
+pattern must reach the same targets in a slot, and each pattern must
+occur with the prescribed frequency. Saturating the supply of tuples
+then recovers the complete table law. We claim no priority for the
+underlying lifting machinery or the classical extremal limits below.
 
 Exchangeability and independence on disjoint samples are familiar in
 graph and hypergraph limits \cite{DJ,Austin}. Empirical approximation

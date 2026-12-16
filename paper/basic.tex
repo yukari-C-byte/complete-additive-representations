@@ -38,9 +38,9 @@ In that case there is a realization for the full sequence of integers $n$.
 \end{theorem}
 
 \subsection*{Two separate options}
-In the first version we may prescribe any nonnegative integers $k_n$
+In the first option we may prescribe any nonnegative integers $k_n$
 with $k_n/n^{1/h}\to M$ and require $|A|=k_n$ for all sufficiently large $n$.
-In the second, give finitely many intervals $[a_n,b_n]\subset I_{hn}$
+In the second, fix finitely many intervals $[a_n,b_n]\subset I_{hn}$
 with integer endpoints, $a_n/n\to a$, $b_n/n\to b$. Each has a fixed
 integer demand $d\ge0$, counting either all rows or just rows with
 distinct entries. Require at least $d$ such rows at every integer in
@@ -48,8 +48,8 @@ the interval, capped at the corresponding capacity of $I_n$.
 The only additional condition is $|L|\ge d$ almost everywhere over
 $[a,b]$ for each demand. Here $|A|=M n^{1/h}+o(n^{1/h})$.
 An interval shrinking to a point imposes no limiting condition.
-Even one point below the minimum size of a basis may preclude coverage,
-so the two options cannot in general be combined.
+The two options cannot in general be combined. A prescribed size even
+one point below the minimum for a basis can preclude coverage.
 
 \subsection*{Counting}
 Put $k=|A|=O(n^{1/h})$. There are $O_h(k^{h-1})$ ordered tuples
@@ -96,8 +96,9 @@ standard Borel spaces.
 In particular the largest occupation density at fixed source is
 $\min(1,g)$, attained by a Bernoulli length. Maximizing its integral
 over sources of mass $M$ gives the limiting maximum of $|hA|/n$
-at any compatible sizes, by subsequential compactness and recovery
-(cf.~\cite{Pikh,DavisTwo} for pairs). Similarly the minimum size for
+at any compatible sizes, by subsequential compactness and recovery.
+For pairs, see Pikhurko's Problem~11 and the variational formula
+in the Davis project \cite{Pikh,DavisTwo}. Similarly the minimum size for
 $I_n\subseteq hA$, divided by $n^{1/h}$, tends to
 \[
  \min\{\|\mu\|:\mu\text{ on }[0,1],\
@@ -107,5 +108,6 @@ Use length one on $[0,1]$, zero elsewhere and the pointwise option.
 Every required sum is possible and zero is counted. Compactness gives
 necessity and attainment, and a large multiple of $\delta_0+dx$ is
 feasible. Adding zero converts at most $h$ summands to exactly $h$
-at cost at most one point (cf.~\cite{DavisBase,DavisH}).
+at cost at most one point. For the corresponding limits for
+nonnegative bases, see \cite{DavisBase,DavisH}.
 This formula gives no numerical evaluation.
